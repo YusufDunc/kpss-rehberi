@@ -115,6 +115,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
 #kil .lead{color:var(--soft);font-size:14px;margin:0 0 12px}
 .ki{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
 .ki h3{font-size:19px}.ki p{margin:4px 0 0;font-size:14px;color:var(--soft);grid-column:1/-1}.ki a{color:var(--acc)}
+.osh{font-size:24px;width:100%;margin:0 0 4px}
 .empty{padding:32px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:14px}
 #more{justify-self:center}
 @media(max-width:560px){.k{grid-template-columns:1fr}.k .st{justify-self:start}}
@@ -234,12 +235,12 @@ function renderKil(f,score){
   const el=$('kil');
   if(view!=='alimlar'||(f.yer&&f.yer!=='Ilan')){el.hidden=true;return}
   const t=today();
-  const L=(KIL.ilanlar||[]).filter(x=>x.son>=t).filter(x=>!f.duzey||!x.duzey.length||x.duzey.includes(f.duzey)).filter(x=>!f.kurum||up(x.kurum).includes(up(f.kurum))).filter(x=>!f.unvan||up(x.baslik+' '+(x.not||'')).includes(up(f.unvan))).sort((a,b)=>a.son.localeCompare(b.son));
+  const L=(KIL.ilanlar||[]).filter(x=>x.son>=t).filter(x=>!f.duzey||!x.duzey.length||x.duzey.includes(f.duzey)).filter(x=>!f.il||!(x.iller||[]).length||x.iller.includes(f.il)).filter(x=>!f.kurum||up(x.kurum).includes(up(f.kurum))).filter(x=>!f.unvan||up(x.baslik+' '+(x.not||'')).includes(up(f.unvan))).sort((a,b)=>a.son.localeCompare(b.son));
   el.hidden=!L.length;if(!L.length)return;
-  el.innerHTML=`<h2>Kurum ilanları</h2><p class="lead">Kurumların ÖSYM tercihi dışında, kendi başvurusuyla yaptığı KPSS'li alımlar. Geçmiş taban puanları yok; şartları ilanın aslından kontrol et. Liste ${esc(trDate(KIL.guncelleme))} tarihinde güncellendi.</p>`+L.map(x=>{
+  el.innerHTML=`<h2>Kurum ilanları</h2><p class="lead">Kurumların ÖSYM tercihi dışında, kendi başvurusuyla yaptığı KPSS'li alımlar${f.il?' ('+esc(f.il)+' ve il belirtmeyen/Türkiye geneli ilanlar)':''}. Geçmiş taban puanları yok; şartları ilanın aslından kontrol et. Liste ${esc(trDate(KIL.guncelleme))} tarihinde güncellendi.</p>`+L.map(x=>{
     const d=Math.round((new Date(x.son+'T23:59')-new Date())/864e5);
     const st=x.minPuan==null?['no','Şart ilanda']:score==null?['no','En az '+x.minPuan+' puan']:score>=x.minPuan?['ok','Puan şartını karşılıyorsun']:['bad','En az '+x.minPuan+' puan gerekli'];
-    return `<article class="ki"><div><h3>${esc(x.kurum)}</h3><div class="sub">${esc(x.baslik)}</div><div class="tags"><span class="tag hl">Son başvuru ${esc(trDate(x.son))}${d<=0?' (bugün)':' · '+d+' gün'}</span>${x.kontenjan?`<span class="tag">${esc(x.kontenjan)} kişi</span>`:''}${x.duzey.length?`<span class="tag">${esc(x.duzey.join(', '))}</span>`:''}${x.puanTurleri.length?`<span class="tag">${esc(x.puanTurleri.join(', '))}</span>`:''}</div></div><span class="st ${st[0]}">${esc(st[1])}</span><p>${x.not?esc(x.not)+' ':''}<a href="${esc(x.kaynak)}" target="_blank" rel="noopener">Ayrıntılar ↗</a></p></article>`}).join('');
+    return `<article class="ki"><div><h3>${esc(x.kurum)}</h3><div class="sub">${esc(x.baslik)}</div><div class="tags"><span class="tag">${(x.iller||[]).length?esc(x.iller.join(', ')):'Türkiye geneli / il ilanda'}</span><span class="tag hl">Son başvuru ${esc(trDate(x.son))}${d<=0?' (bugün)':' · '+d+' gün'}</span>${x.kontenjan?`<span class="tag">${esc(x.kontenjan)} kişi</span>`:''}${x.duzey.length?`<span class="tag">${esc(x.duzey.join(', '))}</span>`:''}${x.puanTurleri.length?`<span class="tag">${esc(x.puanTurleri.join(', '))}</span>`:''}</div></div><span class="st ${st[0]}">${esc(st[1])}</span><p>${x.not?esc(x.not)+' ':''}<a href="${esc(x.kaynak)}" target="_blank" rel="noopener">Ayrıntılar ↗</a></p></article>`}).join('');
 }
 let lastRows=[];
 function render(){
@@ -277,8 +278,8 @@ function render(){
   });
   lastRows=items;
   const fit=score==null?null:items.filter(fits).length,kont=items.reduce((t,x)=>t+(num(x.r.kontenjan)||0),0),mins=items.map(x=>x.min).filter(v=>v!=null);
-  $('summary').innerHTML=`<div><b>${items.length}</b>${view==='puan'?'kadro (geçmiş)':'güncel kadro'}</div><div><b>${kont}</b>kontenjan</div>`+(fit!=null?`<div><b>${fit}</b>puanının geçmişte yettiği</div>`:'')+(mins.length?`<div><b>${fmt(Math.min(...mins))}</b>en düşük taban</div>`:'');
-  if(!items.length){$('list').innerHTML=`<div class="empty">${S.sets.length?'Bu filtrelerle kadro bulunamadı.':'Veri yükleniyor…'}</div>`;return}
+  $('summary').innerHTML=(view==='alimlar'?'<h2 class="osh">ÖSYM tercih kılavuzundaki kadrolar</h2>':'')+`<div><b>${items.length}</b>${view==='puan'?'kadro (geçmiş)':'kadro'}</div><div><b>${kont}</b>kontenjan</div>`+(fit!=null?`<div><b>${fit}</b>puanının geçmişte yettiği</div>`:'')+(mins.length?`<div><b>${fmt(Math.min(...mins))}</b>en düşük taban</div>`:'');
+  if(!items.length){$('list').innerHTML=`<div class="empty">${S.sets.length?(view==='alimlar'?'ÖSYM\'nin güncel tercih kılavuzunda bu filtrelere uyan kadro yok'+(f.il?' ('+esc(f.il)+')':'')+'.':'Bu filtrelerle kadro bulunamadı.'):'Veri yükleniyor…'}</div>`;return}
   $('list').innerHTML=items.slice(0,limit).map(({r,hist,min,multi,cur})=>{const[c,t]=status(score,min,r,f);
     return `<article class="k"><div><h3>${esc(r.unvan)}</h3><div class="sub">${esc(r.kurum)}${r.birimAdi?' · '+esc(r.birimAdi):''}${r.birim?' · '+esc(r.birim):''}</div><div class="tags"><span class="tag">${esc(r.il||'İl ?')}${r.ilce?' / '+esc(r.ilce):''}</span>${r.yer&&r.yer!=='Merkezi'?`<span class="tag hl">${esc(YER[r.yer]||r.yer)}</span>`:''}${r.istihdam?`<span class="tag">${esc(r.istihdam)}</span>`:''}${r.kontenjan!=null&&r.kontenjan!==''?`<span class="tag">${esc(r.kontenjan)} kontenjan</span>`:''}${r.sinif?`<span class="tag">${esc(r.sinif)} ${esc(r.derece||'')}. derece</span>`:''}<span class="tag">${esc(r.puanTuru||'')}</span>${r.kod?`<span class="tag">Kod ${esc(r.kod)}</span>`:''}<span class="tag">${esc(r.donem)}${view==='alimlar'?' ilanı':' yerleştirmesi'}</span></div></div><span class="st ${c}">${esc(t)}</span>${nitHtml(r)}${histHtml(hist,score,cur)}${multi?'<p class="note">Son dönemde bu kurum, unvan ve ilde birden fazla kadro vardı; nitelikleri farklı olabilir. Durum en düşük tabana göre.</p>':''}</article>`}).join('')+(items.length>limit?`<button id="more" type="button">${items.length-limit} kadro daha göster</button>`:'');
 }
