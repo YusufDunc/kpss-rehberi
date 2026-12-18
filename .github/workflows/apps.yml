@@ -1,0 +1,68 @@
+name: APK ve Windows uygulamasını derle
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/apps.yml', 'icon-1024.png']
+  workflow_dispatch:
+permissions: {contents: write}
+env:
+  APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Capacitor projesi
+        run: |
+          mkdir -p android-app/www && cd android-app
+          echo '<!doctype html><meta http-equiv="refresh" content="0;url='"$APP_URL"'">' > www/index.html
+          npm init -y >/dev/null
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets@3
+          cat > capacitor.config.json <<JSON
+          {"appId":"tr.kpss.rehberi","appName":"KPSS Rehberi","webDir":"www","server":{"url":"$APP_URL","cleartext":false}}
+          JSON
+          npx cap add android
+          mkdir -p assets && cp ../icon-1024.png assets/icon-only.png && cp ../icon-1024.png assets/icon-foreground.png
+          printf '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"><rect width="1024" height="1024" fill="#1d2bd8"/></svg>' > assets/icon-background.svg || true
+          npx capacitor-assets generate --android || true
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../KPSS-Rehberi.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: apk, path: KPSS-Rehberi.apk}
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Electron uygulaması
+        shell: bash
+        run: |
+          cd desktop
+          echo "{\"url\":\"$APP_URL\"}" > config.json
+          cp ../icon-1024.png icon.png
+          npm i
+          npx electron-builder --win portable --publish never
+          cp dist/*.exe ../KPSS-Rehberi.exe
+      - uses: actions/upload-artifact@v4
+        with: {name: exe, path: KPSS-Rehberi.exe}
+  release:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {merge-multiple: true}
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: surum-${{ github.run_number }}
+          name: KPSS Rehberi ${{ github.run_number }}
+          make_latest: true
+          body: "Telefona: KPSS-Rehberi.apk · Windows: KPSS-Rehberi.exe. Uygulamalar veriyi her açılışta internetten çeker; veri için yeni sürüm indirmeye gerek yok."
+          files: |
+            KPSS-Rehberi.apk
+            KPSS-Rehberi.exe

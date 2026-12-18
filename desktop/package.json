@@ -1,0 +1,3 @@
+{"name":"kpss-rehberi","productName":"KPSS Rehberi","version":"1.0.0","main":"main.js","description":"KPSS atama puanı rehberi","author":"KPSS Rehberi",
+"devDependencies":{"electron":"^33.0.0","electron-builder":"^25.1.8"},
+"build":{"appId":"tr.kpss.rehberi","win":{"target":"portable","icon":"icon.png"},"files":["main.js","config.json","icon.png"]}}

@@ -1,0 +1,17 @@
+import json,os,sys
+src,outdir=sys.argv[1:3]
+d=json.load(open(src,encoding='utf8'))
+os.makedirs(outdir,exist_ok=True)
+for f in os.listdir(outdir): os.remove(os.path.join(outdir,f))
+idx=[]
+for s in d['sets']:
+    cols=sorted({k for r in s['rows'] for k in r})
+    rows=[[r.get(c,'') if r.get(c) is not None else None for c in cols] for r in s['rows']]
+    fn=s['id']+'.json'
+    json.dump({'c':cols,'r':rows},open(os.path.join(outdir,fn),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+    m={k:v for k,v in s.items() if k!='rows'}; m.update(file=fn,n=len(s['rows']),kont=sum(r.get('kontenjan') or 0 for r in s['rows'])); idx.append(m)
+json.dump({'guncelleme':d['guncelleme'],'sets':idx},open(os.path.join(outdir,'index.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+json.dump(d['nitelik'],open(os.path.join(outdir,'nitelik.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+tot=0
+for f in sorted(os.listdir(outdir)): sz=os.path.getsize(os.path.join(outdir,f)); tot+=sz; print(f'{sz:9d} {f}')
+print('toplam',tot)

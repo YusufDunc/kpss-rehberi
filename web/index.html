@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPSS atama puanı rehberi</title>
+<meta name="claude:search" content="KPSS tercih yardımcısı: aday puanını girer, puan türü, il, nitelik kodu, kurum ve unvana göre filtreler ve geçmiş dönemlerin en küçük ve en büyük atama puanlarını görür. İkinci modda güncel kadro ilanları listelenir ve her kadronun varsa geçmiş taban puanları yanında gösterilir. ÖSYM tablolarını Excel, CSV ya da yapıştırılmış metin olarak içe aktarma bölümü vardır. Taban puanı sorgulama, tercih robotu benzeri bir araç.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d2bd8">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5b5f6b,#a3a6b8);--line:light-dark(#e2e4ea,#262a3d);--card:light-dark(#f6f7fa,#151827);--acc:light-dark(#1d2bd8,#8a93ff);--accbg:light-dark(#1d2bd8,#2a36c9);--ok:light-dark(#0b7a3b,#4fd18a);--okbg:light-dark(#e3f5ea,#11301f);--mid:light-dark(#8a5a00,#f0b84a);--midbg:light-dark(#fff2d6,#33270d);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde7e5,#3a1614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;cursor:pointer}
+button.pri{background:var(--accbg);border-color:var(--accbg);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--accbg);color:#fff;padding:22px 0 0}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:6px 0 16px;opacity:.88;max-width:62ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;opacity:.8}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+</style>
+<header>
+  <div class="wrap">
+    <h1>KPSS atama puanı rehberi</h1>
+    <p>Puanını gir, filtrele; geçmiş dönemlerde o kadroya kaç puanla girildiğini gör. Güncel ilanlarda da her kadronun eski taban puanları yanında.</p>
+    <nav>
+      <a href="#puan" data-v="puan">Puanıma göre</a>
+      <a href="#alimlar" data-v="alimlar">Güncel alımlar</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+#sample{background:var(--card);color:var(--soft);font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#sample a{color:var(--acc)}
+</style>
+<div id="sample"><div class="wrap"><span id="srcLine">Veri yükleniyor…</span></div></div>
+
+<style>
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:20px 0 8px}
+.filters .big input{font-size:22px;font-weight:700;font-family:Spectral,serif}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;padding:4px 0 12px;font-size:15px}
+.checks label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;margin:0;min-height:44px}
+.checks input{width:22px;min-height:22px;height:22px}
+#summary{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px}
+#summary div{font-size:13px;color:var(--soft)}
+#summary b{display:block;font:600 26px/1.1 Spectral,serif;color:var(--ink)}
+</style>
+<main class="wrap" id="finder">
+  <div class="filters">
+    <div class="big"><label for="score">KPSS puanın</label><input id="score" inputmode="decimal" placeholder="ör. 78,45"></div>
+    <div><label for="ptur">Puan türü</label><select id="ptur"></select></div>
+    <div><label for="duzey">Öğrenim düzeyi</label><select id="duzey"></select></div>
+    <div><label for="yer">Alım türü</label><select id="yer"></select></div>
+    <div><label for="il">İl</label><select id="il"></select></div>
+    <div><label for="nit">Nitelik kodları</label><input id="nit" placeholder="ör. 2001, 3023"></div>
+    <div><label for="kurum">Kurum</label><input id="kurum" placeholder="ara…"></div>
+    <div><label for="unvan">Kadro unvanı</label><input id="unvan" placeholder="ara…"></div>
+    <div><label for="donem">Dönem</label><select id="donem"></select></div>
+    <div><label for="sort">Sırala</label><select id="sort">
+      <option value="yakin">Puanıma en yakın</option>
+      <option value="taban-d">Taban: yüksekten düşüğe</option>
+      <option value="taban-a">Taban: düşükten yükseğe</option>
+      <option value="kont">Kontenjan: çoktan aza</option>
+    </select></div>
+  </div>
+  <div class="checks">
+    <label><input type="checkbox" id="onlyFit"> Sadece puanımın yettikleri</label>
+    <label><input type="checkbox" id="noNit" checked> Nitelik bilgisi olmayanları da göster</label>
+    <label id="pastOnlyL"><input type="checkbox" id="pastOnly"> Sadece geçmiş puanı olanlar</label>
+  </div>
+  <div id="summary"></div>
+
+<style>
+#list{display:grid;gap:12px;padding-bottom:24px}
+.k{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+.k h3{font-size:21px}
+.k .sub{color:var(--soft);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.st{font-size:13px;font-weight:600;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.mid{background:var(--midbg);color:var(--mid)}.st.bad{background:var(--badbg);color:var(--bad)}.st.no{background:var(--card);color:var(--soft)}
+.hist{grid-column:1/-1;display:grid;gap:6px;margin-top:10px}
+.hr{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar{position:relative;height:12px;background:var(--card);border-radius:6px}
+.bar i{position:absolute;top:0;bottom:0;background:var(--acc);opacity:.35;border-radius:6px}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
+.hr span:last-child{font-variant-numeric:tabular-nums;color:var(--soft);text-align:end}
+.hr strong{color:var(--ink)}
+.tag.hl{border-color:var(--acc);color:var(--acc)}
+.nit{grid-column:1/-1;font-size:14px;margin-top:6px}.nit summary{min-height:36px;cursor:pointer;color:var(--acc)}.nit p{margin:4px 0;color:var(--soft)}.nit b{color:var(--ink)}
+.hr.me span:first-child{font-weight:700;color:var(--acc)}
+.note{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--soft)}
+#kil{margin-bottom:20px}
+#kil h2{font-size:26px;margin:0 0 4px}
+#kil .lead{color:var(--soft);font-size:14px;margin:0 0 12px}
+.ki{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.ki h3{font-size:19px}.ki p{margin:4px 0 0;font-size:14px;color:var(--soft);grid-column:1/-1}.ki a{color:var(--acc)}
+.empty{padding:32px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:14px}
+#more{justify-self:center}
+@media(max-width:560px){.k{grid-template-columns:1fr}.k .st{justify-self:start}}
+</style>
+  <section id="kil" hidden></section>
+  <div id="list"></div>
+</main>
+
+
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const KEY='kpss-app-v1';
+const IL=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Amasya','Ankara','Antalya','Artvin','Aydın','Balıkesir','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Isparta','Mersin','İstanbul','İzmir','Kars','Kastamonu','Kayseri','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Kahramanmaraş','Mardin','Muğla','Muş','Nevşehir','Niğde','Ordu','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Şanlıurfa','Uşak','Van','Yozgat','Zonguldak','Aksaray','Bayburt','Karaman','Kırıkkale','Batman','Şırnak','Bartın','Ardahan','Iğdır','Yalova','Karabük','Kilis','Osmaniye','Düzce'];
+const up=s=>String(s??'').toLocaleUpperCase('tr-TR');
+const norm=s=>up(s).replace(/[^A-ZÇĞİÖŞÜ0-9]/g,'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(typeof v==='number')return v;const s=String(v??'').trim().replace(/\s/g,'');if(!s||/^[-–—*]+$/.test(s))return null;const t=s.includes(',')?s.replace(/\./g,'').replace(',','.'):s;const n=parseFloat(t);return isNaN(n)?null:n};
+const fmt=n=>n==null?'–':n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ilTitle=s=>{const u=up(s).trim();return IL.find(x=>up(x)===u)||s};
+const findIl=s=>{const u=' '+up(s).replace(/[^A-ZÇĞİÖŞÜ]/g,' ')+' ';let best='';for(const x of IL){if(u.includes(' '+up(x)+' ')&&x.length>best.length)best=x}return best};
+const key=r=>norm(r.kurum)+'|'+norm(r.unvan)+'|'+norm(r.il)+'|'+(r.puanTuru||'');
+
+/* ---------- veri: ÖSYM (data/*.json, düzeye göre parça parça) + kullanıcının eklediği setler ---------- */
+const DUZ={KPSSP94:'Ortaöğretim',KPSSP93:'Ön lisans',KPSSP3:'Lisans'};
+const DUZLER=['Ortaöğretim','Ön lisans','Lisans'];
+const YER={Merkezi:'Merkezi yerleştirme',Kurum:'Kurum yerleştirmesi (ÖSYM)',EKPSS:'EKPSS (engelli)',Ilan:'Kurum ilanı (ÖSYM dışı)'};
+let S={sets:[],f:{}},IDX=[],META={},NIT={},LOADED={},dirty=true,KIL={ilanlar:[]};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S.f=j.f||{};S.sets=(j.sets||[]).filter(s=>!s.ornek&&!s.builtin)}}catch(e){}
+const userSets=()=>[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({f:S.f,sets:userSets()}))}catch(e){$('impMsg').textContent='Tarayıcı belleği dolu ya da kapalı; eklediğin veri yalnızca bu oturumda kalacak.'}};
+function prep(s){s.duzey=s.duzey||DUZ[s.rows[0]?.puanTuru]||'';s.yerlestirme=s.yerlestirme||'Merkezi';for(const r of s.rows){r.duzey=s.duzey;r.yer=s.yerlestirme}return s}
+async function loadDuzey(d){
+  const need=IDX.filter(m=>(!d||m.duzey===d)&&!LOADED[m.id]);
+  if(need.length){
+    $('srcLine').textContent=`${need.length} ÖSYM tablosu yükleniyor…`;
+    await Promise.all(need.map(async m=>{try{const j=await (await fetch('data/'+m.file)).json();const rows=j.r.map(a=>{const o={};j.c.forEach((c,i)=>{if(a[i]!=null&&a[i]!=='')o[c]=a[i]});return o});LOADED[m.id]=prep({...m,rows,builtin:1})}catch(e){}}));
+  }
+  S.sets=Object.values(LOADED).concat(userSets().map(prep));dirty=true;srcLine();
+}
+
+/* ---------- görünüm ---------- */
+let view='puan';
+function route(){
+  const h=location.hash.slice(1);view=['puan','alimlar'].includes(h)?h:'puan';
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('finder').hidden=false;
+  $('pastOnlyL').hidden=view!=='alimlar';
+  fillSelects();render();renderSets();
+}
+addEventListener('hashchange',route);
+
+const gecmis=()=>S.sets.filter(s=>s.tur==='gecmis').flatMap(s=>s.rows);
+const ilan=()=>S.sets.filter(s=>s.tur==='ilan').flatMap(s=>s.rows);
+const uniq=a=>[...new Set(a.filter(Boolean))];
+
+function fillSelects(){
+  const dz=$('duzey').value||S.f.duzey||'';
+  const rows=(view==='alimlar'?ilan():gecmis()).filter(r=>!dz||r.duzey===dz);
+  const opt=(id,vals,all,lab)=>{const el=$(id),cur=el.value||S.f[id]||'';el.innerHTML=(all?`<option value="">${all}</option>`:'')+vals.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(lab?lab(v):v)}</option>`).join('');if(!vals.includes(cur))el.value=all?'':vals[0]||''};
+  opt('duzey',DUZLER,'Tüm düzeyler (yavaş)');
+  opt('yer',uniq(rows.map(r=>r.yer)).sort().concat(view==='alimlar'&&(KIL.ilanlar||[]).length?['Ilan']:[]),'Tüm alım türleri',v=>YER[v]||v);
+  opt('ptur',uniq(rows.map(r=>r.puanTuru)).sort(),'Tümü');
+  opt('il',uniq(rows.map(r=>r.il)).sort((a,b)=>a.localeCompare(b,'tr')),'Tüm iller');
+  const ds=uniq(rows.map(r=>r.donem)).sort().reverse();
+  opt('donem',ds,view==='alimlar'?'Tüm ilan dönemleri':'Tüm dönemler');
+}
+
+const F=['score','duzey','yer','ptur','il','nit','kurum','unvan','donem','sort'];
+F.forEach(id=>{const el=$(id);if(S.f[id]!=null&&el.tagName!=='SELECT')el.value=S.f[id];if(id==='sort'&&S.f.sort)el.value=S.f.sort});
+['onlyFit','noNit','pastOnly'].forEach(id=>{if(S.f[id]!=null)$(id).checked=S.f[id]});
+
+let limit=60;
+function readF(){const f={};F.forEach(id=>f[id]=$(id).value);['onlyFit','noNit','pastOnly'].forEach(id=>f[id]=$(id).checked);S.f=f;save();return f}
+
+function match(r,f){
+  if(f.duzey&&r.duzey!==f.duzey)return false;
+  if(f.yer&&r.yer!==f.yer)return false;
+  if(f.ptur&&r.puanTuru!==f.ptur)return false;
+  if(f.il&&r.il!==f.il)return false;
+  if(f.kurum&&!up(r.kurum+' '+(r.birim||'')+' '+(r.birimAdi||'')).includes(up(f.kurum)))return false;
+  if(f.unvan&&!up(r.unvan).includes(up(f.unvan)))return false;
+  const want=f.nit.split(/[^0-9]+/).filter(Boolean);
+  if(want.length){const has=String(r.nitelik||'').split(/[^0-9]+/).filter(Boolean);if(!has.length)return f.noNit;if(!want.some(w=>has.includes(w)))return false}
+  return true;
+}
+const comparable=(r,f)=>r.puanTuru!=='EKPSS'||f.ptur==='EKPSS';
+function status(score,min,r,f){
+  if(min==null)return['no','Geçmiş veri yok'];
+  if(score==null)return['no','Taban '+fmt(min)];
+  if(!comparable(r,f))return['no','EKPSS puanıyla · taban '+fmt(min)];
+  if(score>=min)return['ok','Geçmişte yeterdi'];
+  if(score>=min-2)return['mid','Sınırda ('+fmt(min-score)+' eksik)'];
+  return['bad',fmt(min-score)+' puan eksik'];
+}
+
+let pastIdx;
+function indexPast(){if(!dirty&&pastIdx)return;dirty=false;pastIdx=new Map();for(const r of gecmis()){const k=key(r);if(!pastIdx.has(k))pastIdx.set(k,[]);pastIdx.get(k).push(r)}}
+
+function histHtml(list,score,cur){
+  if(!list.length)return '';
+  if(list.length>6){const keep=list.slice(0,6);if(cur&&!keep.includes(cur))keep[5]=cur;list=keep}
+  const vals=list.map(r=>r.min).filter(v=>v!=null);if(!vals.length)return '';
+  const lo=Math.min(...vals,score??99)-3,hi=Math.max(...list.map(r=>r.max??r.min??0),score??0)+1,p=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+  return '<div class="hist">'+list.map(r=>`<div class="hr${r===cur?' me':''}"><span>${esc(r.donem)}</span><div class="bar" title="En küçük ${fmt(r.min)} – en büyük ${fmt(r.max)}">${r.min!=null?`<i style="left:${p(r.min)}%;width:${Math.max(1,p(r.max??r.min)-p(r.min))}%"></i>`:''}${score!=null?`<b style="left:${p(score)}%"></b>`:''}</div><span><strong>${r.min==null?'boş kaldı':fmt(r.min)}</strong>${r.min==null?'':' · '+fmt(r.max)}${r.kontenjan!=null?' · '+esc(r.kontenjan)+' kont.':''}</span></div>`).join('')+'</div>';
+}
+function nitHtml(r){
+  const c=String(r.nitelik||'').split(/[^0-9]+/).filter(Boolean);if(!c.length)return '';
+  return `<details class="nit"><summary>Nitelik kodları: ${esc(c.join(' '))}</summary>${c.map(k=>`<p><b>${esc(k)}</b> ${esc(NIT[k]||'Açıklama kılavuzda.')}</p>`).join('')}</details>`;
+}
+
+
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const trDate=s=>{if(!s)return '';const[y,m,d]=s.split('-');return `${+d} ${['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][m-1]} ${y}`};
+function renderKil(f,score){
+  const el=$('kil');
+  if(view!=='alimlar'||(f.yer&&f.yer!=='Ilan')){el.hidden=true;return}
+  const t=today();
+  const L=(KIL.ilanlar||[]).filter(x=>x.son>=t).filter(x=>!f.duzey||!x.duzey.length||x.duzey.includes(f.duzey)).filter(x=>!f.kurum||up(x.kurum).includes(up(f.kurum))).filter(x=>!f.unvan||up(x.baslik+' '+(x.not||'')).includes(up(f.unvan))).sort((a,b)=>a.son.localeCompare(b.son));
+  el.hidden=!L.length;if(!L.length)return;
+  el.innerHTML=`<h2>Kurum ilanları</h2><p class="lead">Kurumların ÖSYM tercihi dışında, kendi başvurusuyla yaptığı KPSS'li alımlar. Geçmiş taban puanları yok; şartları ilanın aslından kontrol et. Liste ${esc(trDate(KIL.guncelleme))} tarihinde güncellendi.</p>`+L.map(x=>{
+    const d=Math.round((new Date(x.son+'T23:59')-new Date())/864e5);
+    const st=x.minPuan==null?['no','Şart ilanda']:score==null?['no','En az '+x.minPuan+' puan']:score>=x.minPuan?['ok','Puan şartını karşılıyorsun']:['bad','En az '+x.minPuan+' puan gerekli'];
+    return `<article class="ki"><div><h3>${esc(x.kurum)}</h3><div class="sub">${esc(x.baslik)}</div><div class="tags"><span class="tag hl">Son başvuru ${esc(trDate(x.son))}${d<=0?' (bugün)':' · '+d+' gün'}</span>${x.kontenjan?`<span class="tag">${esc(x.kontenjan)} kişi</span>`:''}${x.duzey.length?`<span class="tag">${esc(x.duzey.join(', '))}</span>`:''}${x.puanTurleri.length?`<span class="tag">${esc(x.puanTurleri.join(', '))}</span>`:''}</div></div><span class="st ${st[0]}">${esc(st[1])}</span><p>${x.not?esc(x.not)+' ':''}<a href="${esc(x.kaynak)}" target="_blank" rel="noopener">Ayrıntılar ↗</a></p></article>`}).join('');
+}
+let lastRows=[];
+function render(){
+  if(view==='veri')return;
+  const f=readF(),score=num(f.score);
+  renderKil(f,score);
+  if(f.yer==='Ilan'){$('summary').innerHTML='';$('list').innerHTML=$('kil').hidden?'<div class="empty">Şu an açık kurum ilanı yok.</div>':'';return}
+  indexPast();
+  let items=[];
+  const uniqHist=list=>{const seen=new Set();return list.filter(x=>{const s=x.donem+'|'+x.kod;if(seen.has(s))return false;seen.add(s);return true}).sort((a,b)=>b.donem.localeCompare(a.donem)||(a.min??0)-(b.min??0))};
+  if(view==='puan'){
+    for(const r of gecmis()){
+      if(f.donem&&r.donem!==f.donem)continue;if(!match(r,f))continue;
+      items.push({r,hist:uniqHist(pastIdx.get(key(r))||[]),min:r.min,cur:r});
+    }
+  }else{
+    for(const r of ilan()){
+      if(f.donem&&r.donem!==f.donem)continue;if(!match(r,f))continue;
+      const hist=uniqHist((pastIdx.get(key(r))||[]).filter(x=>!r.donem||x.donem<r.donem));
+      if(f.pastOnly&&!hist.length)continue;
+      const last=hist.filter(x=>x.donem===hist[0]?.donem&&x.min!=null);
+      items.push({r,hist,min:last.length?Math.min(...last.map(x=>x.min)):null,multi:last.length>1});
+    }
+  }
+  const fits=x=>score!=null&&x.min!=null&&comparable(x.r,f)&&score>=x.min;
+  if(f.onlyFit&&score!=null)items=items.filter(fits);
+  const s=f.sort;
+  items.sort((a,b)=>{
+    const am=a.min??-1,bm=b.min??-1;
+    if(s==='taban-a')return (a.min??999)-(b.min??999);
+    if(s==='taban-d')return bm-am;
+    if(s==='kont')return (num(b.r.kontenjan)||0)-(num(a.r.kontenjan)||0);
+    if(score==null)return bm-am;
+    const d=x=>x.min==null||!comparable(x.r,f)?999:Math.abs(score-x.min);return d(a)-d(b);
+  });
+  lastRows=items;
+  const fit=score==null?null:items.filter(fits).length,kont=items.reduce((t,x)=>t+(num(x.r.kontenjan)||0),0),mins=items.map(x=>x.min).filter(v=>v!=null);
+  $('summary').innerHTML=`<div><b>${items.length}</b>${view==='puan'?'kadro (geçmiş)':'güncel kadro'}</div><div><b>${kont}</b>kontenjan</div>`+(fit!=null?`<div><b>${fit}</b>puanının geçmişte yettiği</div>`:'')+(mins.length?`<div><b>${fmt(Math.min(...mins))}</b>en düşük taban</div>`:'');
+  if(!items.length){$('list').innerHTML=`<div class="empty">${S.sets.length?'Bu filtrelerle kadro bulunamadı.':'Veri yükleniyor…'}</div>`;return}
+  $('list').innerHTML=items.slice(0,limit).map(({r,hist,min,multi,cur})=>{const[c,t]=status(score,min,r,f);
+    return `<article class="k"><div><h3>${esc(r.unvan)}</h3><div class="sub">${esc(r.kurum)}${r.birimAdi?' · '+esc(r.birimAdi):''}${r.birim?' · '+esc(r.birim):''}</div><div class="tags"><span class="tag">${esc(r.il||'İl ?')}${r.ilce?' / '+esc(r.ilce):''}</span>${r.yer&&r.yer!=='Merkezi'?`<span class="tag hl">${esc(YER[r.yer]||r.yer)}</span>`:''}${r.istihdam?`<span class="tag">${esc(r.istihdam)}</span>`:''}${r.kontenjan!=null&&r.kontenjan!==''?`<span class="tag">${esc(r.kontenjan)} kontenjan</span>`:''}${r.sinif?`<span class="tag">${esc(r.sinif)} ${esc(r.derece||'')}. derece</span>`:''}<span class="tag">${esc(r.puanTuru||'')}</span>${r.kod?`<span class="tag">Kod ${esc(r.kod)}</span>`:''}<span class="tag">${esc(r.donem)}${view==='alimlar'?' ilanı':' yerleştirmesi'}</span></div></div><span class="st ${c}">${esc(t)}</span>${nitHtml(r)}${histHtml(hist,score,cur)}${multi?'<p class="note">Son dönemde bu kurum, unvan ve ilde birden fazla kadro vardı; nitelikleri farklı olabilir. Durum en düşük tabana göre.</p>':''}</article>`}).join('')+(items.length>limit?`<button id="more" type="button">${items.length-limit} kadro daha göster</button>`:'');
+}
+$('list').addEventListener('click',e=>{if(e.target.id==='more'){limit+=100;render()}});
+let tm;const later=()=>{clearTimeout(tm);limit=60;tm=setTimeout(render,200)};
+F.concat(['onlyFit','noNit','pastOnly']).filter(id=>id!=='duzey').forEach(id=>{$(id).addEventListener('input',later);$(id).addEventListener('change',later)});
+$('duzey').addEventListener('change',async()=>{S.f.duzey=$('duzey').value;$('list').innerHTML='<div class="empty">Yükleniyor…</div>';await loadDuzey($('duzey').value);fillSelects();limit=60;render()});
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',lastRows.map(({r,hist})=>({Unvan:r.unvan,Kurum:r.kurum,Birim:r.birim||'',İl:r.il||'',İlçe:r.ilce||'','Alım türü':YER[r.yer]||'','Puan türü':r.puanTuru||'',Kontenjan:r.kontenjan??'',Nitelik:r.nitelik||'',Kod:r.kod||'',Dönem:r.donem,'Geçmiş tabanlar':hist.map(h=>h.donem+': '+fmt(h.min)).join('; ')}))));
+
+/* ---------- içe aktarma ---------- */
+const COLS={
+  kod:['kadrokodu','programkodu','kod','tercihkodu','pozisyonkodu'],
+  kurum:['kurum','kurumadi','kurumunadi','programadi','kurumkurulus','kurumvekuruluslar','kurumkurulusadi'],
+  birim:['birim','birimadi','teskilat','kadroyeri','gorevyeri'],
+  il:['il','iladi','sehir','ililce','gorevyeriil'],
+  unvan:['kadrounvani','unvan','kadrounvan','pozisyon','pozisyonunvani','kadro'],
+  puanTuru:['puanturu','puan'],
+  kontenjan:['kontenjan','kontenjansayisi','kadrosayisi','kadroadedi','sayi','adet'],
+  yerlesen:['yerlesen','yerlesenadaysayisi','yerlesensayisi'],
+  min:['enkucukpuan','enkucuk','taban','tabanpuan','endusuk','enkucukpuani','min'],
+  max:['enbuyukpuan','enbuyuk','tavan','enyuksek','enbuyukpuani','max'],
+  nitelik:['nitelik','nitelikkodu','nitelikkodlari','nitelikler','aranannitelikler'],
+  donem:['donem']
+};
+const hnorm=s=>String(s??'').toLocaleLowerCase('tr-TR').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]/g,'');
+function mapHeader(row){const m={};row.forEach((h,i)=>{const n=hnorm(h);if(!n)return;for(const[k,syn]of Object.entries(COLS)){if(m[k]!=null)continue;if(syn.includes(n)||(n.length>4&&syn.some(s=>s.length>4&&n.startsWith(s)))){m[k]=i;break}}});return m}
+function toRecords(aoa,tur,donem,pt){
+  let hi=-1,best=0,map;
+  for(let i=0;i<Math.min(aoa.length,25);i++){const m=mapHeader(aoa[i]),n=Object.keys(m).length;if(n>best){best=n;hi=i;map=m}}
+  if(hi<0||map.kurum==null&&map.unvan==null)throw new Error('Başlık satırı bulunamadı. İlk satırda “Kurum”, “Kadro Unvanı”, “İl”, “En Küçük Puan” gibi başlıklar olmalı.');
+  if(tur==='gecmis'&&map.min==null)throw new Error('“En küçük puan” sütunu bulunamadı; geçmiş puan tablosu için gerekli.');
+  const out=[];
+  for(const row of aoa.slice(hi+1)){
+    const g=k=>map[k]!=null?row[map[k]]:'';
+    const kurumRaw=String(g('kurum')||'').trim(),unvan=String(g('unvan')||'').trim();
+    if(!kurumRaw&&!unvan)continue;
+    let il=String(g('il')||'').trim();il=il?ilTitle(il.split(/[\/\-–]/)[0].trim()):findIl(kurumRaw);
+    let kurum=kurumRaw,birim=String(g('birim')||'').trim();
+    const pm=kurumRaw.match(/^(.*?)\s*\((.*)\)\s*$/);if(pm&&!birim){kurum=pm[1];birim=pm[2]}
+    const r={kod:String(g('kod')||'').trim(),kurum,birim,il,unvan,puanTuru:String(g('puanTuru')||'').trim().replace(/\s/g,'').toUpperCase()||pt,kontenjan:num(g('kontenjan')),nitelik:String(g('nitelik')||'').trim(),donem:String(g('donem')||'').trim()||donem};
+    if(tur==='gecmis'){r.min=num(g('min'));r.max=num(g('max'));r.yerlesen=num(g('yerlesen'));if(r.min==null&&r.max==null)continue}
+    out.push(r);
+  }
+  return{out,map};
+}
+function parseText(t){const lines=t.replace(/\r/g,'').split('\n').filter(l=>l.trim());const sep=lines[0].includes('\t')?'\t':(lines[0].split(';').length>lines[0].split(',').length?';':',');return lines.map(l=>sep==='\t'?l.split('\t'):csvSplit(l,sep))}
+function csvSplit(l,sep){const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'&&l[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===sep){o.push(c);c=''}else c+=ch}o.push(c);return o}
+const LABEL={kod:'kod',kurum:'kurum',birim:'birim',il:'il',unvan:'unvan',puanTuru:'puan türü',kontenjan:'kontenjan',yerlesen:'yerleşen',min:'en küçük',max:'en büyük',nitelik:'nitelik',donem:'dönem'};
+
+false&&$('impBtn')?.addEventListener('click',async()=>{
+  const msg=$('impMsg');msg.className='';msg.textContent='Okunuyor…';
+  const tur=$('turI').checked?'ilan':'gecmis',donem=$('impDonem').value.trim(),pt=$('impPt').value,file=$('impFile').files[0],txt=$('impText').value;
+  try{
+    if(!donem)throw new Error('Dönem gir (ör. 2026/1). Eşleştirme ve sıralama buna göre yapılır.');
+    let aoa,ad;
+    if(file){
+      ad=file.name;
+      if(/\.(xlsx|xls)$/i.test(file.name)){
+        if(!window.XLSX)throw new Error('Excel okuyucu yüklenemedi; dosyayı CSV olarak kaydedip dene.');
+        const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+        aoa=wb.SheetNames.flatMap(n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''}));
+      }else aoa=parseText(await file.text());
+    }else if(txt.trim()){aoa=parseText(txt);ad='Yapıştırılan tablo'}
+    else throw new Error('Bir dosya seç ya da tabloyu yapıştır.');
+    const{out,map}=toRecords(aoa,tur,donem,pt);
+    if(!out.length)throw new Error('Tabloda okunabilir satır bulunamadı.');
+    S.sets.push(prep({id:'d'+Date.now(),ad,tur,donem,rows:out}));save();dirty=true;
+    msg.textContent=`${out.length} satır eklendi. Tanınan sütunlar: ${Object.keys(map).map(k=>LABEL[k]).join(', ')}.`+(map.il==null?' İl sütunu yoktu; iller kurum adından bulundu.':'');
+    $('impText').value='';$('impFile').value='';renderSets();
+  }catch(e){msg.className='err';msg.textContent=e.message}
+});
+
+function renderSets(){if(!$('dsBody'))return;
+  const b=IDX.map(m=>`<tr><td><a href="${esc(m.kaynak)}" target="_blank" rel="noopener">${esc(m.ad)}</a></td><td>${m.tur==='ilan'?'Güncel alım':'Geçmiş puan'} · ${esc(YER[m.yerlestirme]||m.yerlestirme)}</td><td>${esc(m.donem)}</td><td>${m.n}</td><td>ÖSYM</td></tr>`);
+  const u=userSets().map(s=>`<tr><td>${esc(s.ad)}</td><td>${s.tur==='ilan'?'Güncel alım':'Geçmiş puan'}</td><td>${esc(s.donem)}</td><td>${s.rows.length}</td><td><button type="button" data-del="${esc(s.id)}">Sil</button></td></tr>`);
+  $('dsBody').innerHTML=b.concat(u).join('')||'<tr><td colspan="5">Henüz veri yok.</td></tr>';
+}
+$('dsBody')?.addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;S.sets=S.sets.filter(s=>s.id!==id||s.builtin);save();dirty=true;renderSets()});
+
+function srcLine(){
+  if(!IDX.length){$('srcLine').textContent='Veri yüklenemedi; internet bağlantını kontrol et.';return}
+  const dz=$('duzey').value,m=IDX.filter(x=>!dz||x.duzey===dz);
+  const by=t=>uniq(m.filter(x=>x.tur===t).map(x=>x.donem)).sort().join(', ');
+  $('srcLine').innerHTML=`ÖSYM verisi${dz?' ('+esc(dz.toLocaleLowerCase('tr'))+')':''}: geçmiş puanlar ${esc(by('gecmis'))} · güncel ilan ${esc(by('ilan'))} · son güncelleme ${esc(META.guncelleme||'')}`;
+}
+(async()=>{
+  try{
+    const [i,n,k]=await Promise.all([fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/nitelik.json').then(r=>r.json()).catch(()=>({})),fetch('data/kurum-ilanlari.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({ilanlar:[]}))]);
+    META=i;IDX=i.sets;NIT=n;KIL=k;
+  }catch(e){}
+  if(S.f.duzey==null)S.f.duzey='Ortaöğretim';
+  fillSelects();$('duzey').value=S.f.duzey;
+  await loadDuzey($('duzey').value);
+  route();
+})();
+}
+</script>
+<script type="module">const h=null&&self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>

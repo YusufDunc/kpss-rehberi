@@ -1,0 +1,82 @@
+"""ÖSYM KPSS tablolarını (en küçük/en büyük puan, tercih kılavuzu tabloları, nitelik kodları) data.json'a çevirir.
+Kullanım: python3 parse_osym.py list.tsv pdfdir out.json
+list.tsv sütunları: tur(gecmis|ilan|nitelik) yerlestirme(Merkezi|Kurum|EKPSS) donem duzey(lisans|onlisans|ortaogretim) url"""
+import sys,re,json,os,pdfplumber
+LIST,PDF,OUT=sys.argv[1:4]
+DUZ={'lisans':('Lisans','KPSSP3'),'onlisans':('Ön lisans','KPSSP93'),'ortaogretim':('Ortaöğretim','KPSSP94')}
+SMALL={'VE':'ve','İLE':'ile'}
+KEEP={'KİT','TCDD','PTT','TRT','MEB','SGK','DSİ','TÜİK','BOTAŞ','AFAD','TOKİ','TMO','TPAO','ASELSAN','MKE','DHMİ','BDDK','SPK','EPDK','BTK','RTÜK','TİKA','TÜBİTAK','YÖK','ÖSYM','TBMM','AŞ','A.Ş.','A.Ş'}
+def low(s): return s.replace('I','ı').replace('İ','i').lower()
+def cap(w):
+    if not w: return w
+    f=w[0]; f={'i':'İ','ı':'I'}.get(f,f.upper()); return f+w[1:]
+def tt(s):
+    s=re.sub(r'\s+',' ',(s or '').replace('\n',' ')).strip()
+    out=[]
+    for w in s.split(' '):
+        if w in SMALL: out.append(SMALL[w]); continue
+        if w.strip('(),') in KEEP: out.append(w); continue
+        if re.fullmatch(r'([A-ZÇĞİÖŞÜ]{1,2}\.)+[A-ZÇĞİÖŞÜ]{0,2}',w): out.append(w); continue
+        # parantez/tire/eğik çizgi içindeki parçaları ayrı büyüt
+        out.append(re.sub(r'[^\s()\-/.,]+',lambda m:cap(low(m.group(0))),w))
+    return ' '.join(out)
+def num(s):
+    s=(s or '').strip().replace('.','').replace(',','.')
+    try: return float(s)
+    except: return None
+def inum(s):
+    try: return int(str(s).strip())
+    except: return None
+def rows_of(path):
+    with pdfplumber.open(path) as p:
+        for pg in p.pages:
+            for t in pg.extract_tables():
+                for r in t: yield [(c or '').strip() for c in r]
+sets=[];nit={}
+for line in open(LIST,encoding='utf8'):
+    tur,yer,donem,duz,url=line.rstrip('\n').split('\t')
+    f=os.path.join(PDF,f"{tur}_{yer}_{donem.replace('/','-')}_{duz}.pdf")
+    if tur=='nitelik':
+        for r in rows_of(f):
+            if r and re.fullmatch(r'\d{4}',r[0]) and len(r)>1 and r[1]:
+                nit.setdefault(r[0],re.sub(r'\s+',' ',r[1]))
+        continue
+    if tur=='ozel':
+        for r in rows_of(f):
+            if r and re.fullmatch(r'\d{4}',r[0]) and len(r)>1 and r[1]: nit.setdefault(r[0],re.sub(r'\s+',' ',r[1]))
+        continue
+    dz,pt=DUZ[duz]
+    if yer=='EKPSS': pt='EKPSS'
+    out=[]
+    if tur=='gecmis':
+        for r in rows_of(f):
+            if len(r)<8 or not re.fullmatch(r'\d{6,10}',r[0]): continue
+            parts=[x.strip() for x in re.sub(r'\s+',' ',r[1]).split(' / ')]
+            if len(parts)>=3: kurum,il,birim=' / '.join(parts[:-2]),parts[-2],parts[-1]
+            else: kurum,il,birim=parts[0],'',''
+            out.append({'kod':r[0],'kurum':tt(kurum),'birim':tt(birim),'il':tt(il),'unvan':tt(r[2]),'puanTuru':pt,
+              'kontenjan':inum(r[3]),'yerlesen':inum(r[4]),'min':num(r[6]),'max':num(r[7]),'donem':donem})
+    else:
+        hdr=None
+        for r in rows_of(f):
+            if r and r[0].replace('\n',' ').startswith('ÖSYM'):
+                hdr={re.sub(r'\s+',' ',h).upper():i for i,h in enumerate(r)}; continue
+            if not hdr or not r or not re.fullmatch(r'\d{6,10}',r[0]): continue
+            g=lambda k:r[hdr[k]] if k in hdr and hdr[k]<len(r) else ''
+            nits=[r[i] for h,i in hdr.items() if re.fullmatch(r'NIT\d+|NİT\d+',h) and i<len(r) and r[i]]
+            ilce=g('İLÇE'); birim=g('TEŞKİLAT') or g('BİRİM ADI')
+            ba=g('BİRİM ADI')
+            row={'kod':r[0],'kurum':tt(g('KURUM ADI')),'istihdam':tt(g('İSTİHDAM ŞEKLİ')),'unvan':tt(g('KADRO-ÜNVANI') or g('KADRO ÜNVANI')),
+              'il':tt(g('İL')),'ilce':tt(ilce) if ilce not in ('-','') else '','birim':tt(birim),
+              'puanTuru':pt,'kontenjan':inum(g('ADET')),'nitelik':' '.join(nits),'donem':donem}
+            if ba and ba!='-': row['birimAdi']=tt(ba)
+            if g('HİZMET SINIFI'): row['sinif']=g('HİZMET SINIFI')
+            if g('DERECE'): row['derece']=g('DERECE')
+            out.append(row)
+    sid=f"osym-{yer.lower()}-{donem.replace('/','-')}-{duz}-{tur}"
+    ad={'gecmis':'ÖSYM en küçük/en büyük puanlar','ilan':'ÖSYM tercih kılavuzu kadro tablosu'}[tur]
+    sets.append({'id':sid,'ad':f'{ad} ({dz.lower()})','tur':tur,'yerlestirme':yer,'duzey':dz,'donem':donem,'kaynak':url,'rows':out})
+    codes=[int(x['kod']) for x in out]
+    print(f"{sid:45s} satır {len(out):5d}  kontenjan {sum(x['kontenjan'] or 0 for x in out):6d}  kod-adım {sorted({b-a for a,b in zip(codes,codes[1:])})[:4]}  min-eksik {sum(1 for x in out if tur=='gecmis' and x['min'] is None)}")
+json.dump({'guncelleme':os.environ.get('TODAY',''),'nitelik':nit,'sets':sets},open(OUT,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+print('nitelik kodu',len(nit),'boyut',os.path.getsize(OUT))
