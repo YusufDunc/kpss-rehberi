@@ -12,8 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '21'}
+      - uses: gradle/actions/setup-gradle@v4
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Capacitor projesi
@@ -30,7 +31,9 @@ jobs:
           printf '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"><rect width="1024" height="1024" fill="#1d2bd8"/></svg>' > assets/icon-background.svg || true
           npx capacitor-assets generate --android || true
           npx cap sync android
-          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cd android && chmod +x gradlew
+          for i in 1 2 3 4; do ./gradlew assembleDebug --no-daemon && break; echo "Derleme denemesi $i başarısız, 60 sn sonra tekrar"; sleep 60; done
+          test -f app/build/outputs/apk/debug/app-debug.apk
           cp app/build/outputs/apk/debug/app-debug.apk ../../KPSS-Rehberi.apk
       - uses: actions/upload-artifact@v4
         with: {name: apk, path: KPSS-Rehberi.apk}
