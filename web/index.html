@@ -63,6 +63,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
 .checks input{width:22px;min-height:22px;height:22px}
 #summary{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px}
 #summary div{font-size:13px;color:var(--soft)}
+.nitnote{flex-basis:100%;margin:0!important}
 #summary b{display:block;font:600 26px/1.1 Spectral,serif;color:var(--ink)}
 </style>
 <main class="wrap" id="finder">
@@ -85,7 +86,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
   </div>
   <div class="checks">
     <label><input type="checkbox" id="onlyFit"> Sadece puanımın yettikleri</label>
-    <label><input type="checkbox" id="noNit" checked> Nitelik bilgisi olmayanları da göster</label>
+    <label><input type="checkbox" id="nitYok"> Nitelik bilgisi bulunmayanları da göster</label>
     <label id="pastOnlyL"><input type="checkbox" id="pastOnly"> Sadece geçmiş puanı olanlar</label>
   </div>
   <div id="summary"></div>
@@ -187,10 +188,10 @@ function fillSelects(){
 
 const F=['score','duzey','yer','ptur','il','nit','kurum','unvan','donem','sort'];
 F.forEach(id=>{const el=$(id);if(S.f[id]!=null&&el.tagName!=='SELECT')el.value=S.f[id];if(id==='sort'&&S.f.sort)el.value=S.f.sort});
-['onlyFit','noNit','pastOnly'].forEach(id=>{if(S.f[id]!=null)$(id).checked=S.f[id]});
+['onlyFit','nitYok','pastOnly'].forEach(id=>{if(S.f[id]!=null)$(id).checked=S.f[id]});
 
 let limit=60;
-function readF(){const f={};F.forEach(id=>f[id]=$(id).value);['onlyFit','noNit','pastOnly'].forEach(id=>f[id]=$(id).checked);S.f=f;save();return f}
+function readF(){const f={};F.forEach(id=>f[id]=$(id).value);['onlyFit','nitYok','pastOnly'].forEach(id=>f[id]=$(id).checked);S.f=f;save();return f}
 
 function match(r,f){
   if(f.duzey&&r.duzey!==f.duzey)return false;
@@ -200,7 +201,7 @@ function match(r,f){
   if(f.kurum&&!up(r.kurum+' '+(r.birim||'')+' '+(r.birimAdi||'')).includes(up(f.kurum)))return false;
   if(f.unvan&&!up(r.unvan).includes(up(f.unvan)))return false;
   const want=f.nit.split(/[^0-9]+/).filter(Boolean);
-  if(want.length){const has=String(r.nitelik||'').split(/[^0-9]+/).filter(Boolean);if(!has.length)return f.noNit;if(!want.some(w=>has.includes(w)))return false}
+  if(want.length){const L=nitList(r);if(!L.length){hidNit++;return f.nitYok}if(!L.some(h=>want.some(w=>h.includes(w))))return false}
   return true;
 }
 const comparable=(r,f)=>r.puanTuru!=='EKPSS'||f.ptur==='EKPSS';
@@ -214,7 +215,13 @@ function status(score,min,r,f){
 }
 
 let pastIdx;
-function indexPast(){if(!dirty&&pastIdx)return;dirty=false;pastIdx=new Map();for(const r of gecmis()){const k=key(r);if(!pastIdx.has(k))pastIdx.set(k,[]);pastIdx.get(k).push(r)}}
+let nitIdx=new Map(),nitU=new Map(),hidNit=0;
+const codes=s=>String(s||'').split(/[^0-9]+/).filter(Boolean);
+/* Geçmiş puan tablolarında nitelik yok: önce aynı kurum + unvan + il, yoksa aynı unvan için güncel ilandaki nitelikler tahmin olarak kullanılır. */
+const nitSrc=r=>codes(r.nitelik).length?'own':nitIdx.has(key(r))?'yer':nitU.has(norm(r.unvan))?'unvan':'';
+const nitList=r=>{const c=codes(r.nitelik);if(c.length)return [c];return [...(nitIdx.get(key(r))||nitU.get(norm(r.unvan))||[])].map(codes)};
+function indexPast(){if(!dirty&&pastIdx)return;dirty=false;pastIdx=new Map();for(const r of gecmis()){const k=key(r);if(!pastIdx.has(k))pastIdx.set(k,[]);pastIdx.get(k).push(r)}
+  nitIdx=new Map();nitU=new Map();const add=(m,k,v)=>{if(!m.has(k))m.set(k,new Set());m.get(k).add(v)};for(const r of ilan()){if(!r.nitelik)continue;const v=codes(r.nitelik).join(' ');add(nitIdx,key(r),v);add(nitU,norm(r.unvan),v)}}
 
 function histHtml(list,score,cur){
   if(!list.length)return '';
@@ -224,8 +231,9 @@ function histHtml(list,score,cur){
   return '<div class="hist">'+list.map(r=>`<div class="hr${r===cur?' me':''}"><span>${esc(r.donem)}</span><div class="bar" title="En küçük ${fmt(r.min)} – en büyük ${fmt(r.max)}">${r.min!=null?`<i style="left:${p(r.min)}%;width:${Math.max(1,p(r.max??r.min)-p(r.min))}%"></i>`:''}${score!=null?`<b style="left:${p(score)}%"></b>`:''}</div><span><strong>${r.min==null?'boş kaldı':fmt(r.min)}</strong>${r.min==null?'':' · '+fmt(r.max)}${r.kontenjan!=null?' · '+esc(r.kontenjan)+' kont.':''}</span></div>`).join('')+'</div>';
 }
 function nitHtml(r){
-  const c=String(r.nitelik||'').split(/[^0-9]+/).filter(Boolean);if(!c.length)return '';
-  return `<details class="nit"><summary>Nitelik kodları: ${esc(c.join(' '))}</summary>${c.map(k=>`<p><b>${esc(k)}</b> ${esc(NIT[k]||'Açıklama kılavuzda.')}</p>`).join('')}</details>`;
+  const src=nitSrc(r),own=src==='own',L=nitList(r);if(!L.length)return '';
+  const all=uniq(L.flat());
+  return `<details class="nit"><summary>Nitelik kodları${own?'':' (tahmin)'}: ${esc(L.map(c=>c.join(' ')).join(' / '))}</summary>${own?'':`<p>ÖSYM puan tablosunda nitelik yazmaz; bunlar ${src==='yer'?'aynı kurum, unvan ve ildeki':'aynı unvanlı'} güncel ilan kadrolarından alındı. Kesin şart için o dönemin kılavuzuna bak.</p>`}${all.map(k=>`<p><b>${esc(k)}</b> ${esc(NIT[k]||'Açıklama kılavuzda.')}</p>`).join('')}</details>`;
 }
 
 
@@ -248,7 +256,7 @@ function render(){
   const f=readF(),score=num(f.score);
   renderKil(f,score);
   if(f.yer==='Ilan'){$('summary').innerHTML='';$('list').innerHTML=$('kil').hidden?'<div class="empty">Şu an açık kurum ilanı yok.</div>':'';return}
-  indexPast();
+  indexPast();hidNit=0;
   let items=[];
   const uniqHist=list=>{const seen=new Set();return list.filter(x=>{const s=x.donem+'|'+x.kod;if(seen.has(s))return false;seen.add(s);return true}).sort((a,b)=>b.donem.localeCompare(a.donem)||(a.min??0)-(b.min??0))};
   if(view==='puan'){
@@ -278,14 +286,14 @@ function render(){
   });
   lastRows=items;
   const fit=score==null?null:items.filter(fits).length,kont=items.reduce((t,x)=>t+(num(x.r.kontenjan)||0),0),mins=items.map(x=>x.min).filter(v=>v!=null);
-  $('summary').innerHTML=(view==='alimlar'?'<h2 class="osh">ÖSYM tercih kılavuzundaki kadrolar</h2>':'')+`<div><b>${items.length}</b>${view==='puan'?'kadro (geçmiş)':'kadro'}</div><div><b>${kont}</b>kontenjan</div>`+(fit!=null?`<div><b>${fit}</b>puanının geçmişte yettiği</div>`:'')+(mins.length?`<div><b>${fmt(Math.min(...mins))}</b>en düşük taban</div>`:'');
+  $('summary').innerHTML=(view==='alimlar'?'<h2 class="osh">ÖSYM tercih kılavuzundaki kadrolar</h2>':'')+`<div><b>${items.length}</b>${view==='puan'?'kadro (geçmiş)':'kadro'}</div><div><b>${kont}</b>kontenjan</div>`+(fit!=null?`<div><b>${fit}</b>puanının geçmişte yettiği</div>`:'')+(mins.length?`<div><b>${fmt(Math.min(...mins))}</b>en düşük taban</div>`:'')+(hidNit&&!f.nitYok?`<p class="note nitnote">Nitelik bilgisi bulunmayan ${hidNit} kadro gizlendi. Görmek için “Nitelik bilgisi bulunmayanları da göster”i işaretle.</p>`:'');
   if(!items.length){$('list').innerHTML=`<div class="empty">${S.sets.length?(view==='alimlar'?'ÖSYM\'nin güncel tercih kılavuzunda bu filtrelere uyan kadro yok'+(f.il?' ('+esc(f.il)+')':'')+'.':'Bu filtrelerle kadro bulunamadı.'):'Veri yükleniyor…'}</div>`;return}
   $('list').innerHTML=items.slice(0,limit).map(({r,hist,min,multi,cur})=>{const[c,t]=status(score,min,r,f);
     return `<article class="k"><div><h3>${esc(r.unvan)}</h3><div class="sub">${esc(r.kurum)}${r.birimAdi?' · '+esc(r.birimAdi):''}${r.birim?' · '+esc(r.birim):''}</div><div class="tags"><span class="tag">${esc(r.il||'İl ?')}${r.ilce?' / '+esc(r.ilce):''}</span>${r.yer&&r.yer!=='Merkezi'?`<span class="tag hl">${esc(YER[r.yer]||r.yer)}</span>`:''}${r.istihdam?`<span class="tag">${esc(r.istihdam)}</span>`:''}${r.kontenjan!=null&&r.kontenjan!==''?`<span class="tag">${esc(r.kontenjan)} kontenjan</span>`:''}${r.sinif?`<span class="tag">${esc(r.sinif)} ${esc(r.derece||'')}. derece</span>`:''}<span class="tag">${esc(r.puanTuru||'')}</span>${r.kod?`<span class="tag">Kod ${esc(r.kod)}</span>`:''}<span class="tag">${esc(r.donem)}${view==='alimlar'?' ilanı':' yerleştirmesi'}</span></div></div><span class="st ${c}">${esc(t)}</span>${nitHtml(r)}${histHtml(hist,score,cur)}${multi?'<p class="note">Son dönemde bu kurum, unvan ve ilde birden fazla kadro vardı; nitelikleri farklı olabilir. Durum en düşük tabana göre.</p>':''}</article>`}).join('')+(items.length>limit?`<button id="more" type="button">${items.length-limit} kadro daha göster</button>`:'');
 }
 $('list').addEventListener('click',e=>{if(e.target.id==='more'){limit+=100;render()}});
 let tm;const later=()=>{clearTimeout(tm);limit=60;tm=setTimeout(render,200)};
-F.concat(['onlyFit','noNit','pastOnly']).filter(id=>id!=='duzey').forEach(id=>{$(id).addEventListener('input',later);$(id).addEventListener('change',later)});
+F.concat(['onlyFit','nitYok','pastOnly']).filter(id=>id!=='duzey').forEach(id=>{$(id).addEventListener('input',later);$(id).addEventListener('change',later)});
 $('duzey').addEventListener('change',async()=>{S.f.duzey=$('duzey').value;$('list').innerHTML='<div class="empty">Yükleniyor…</div>';await loadDuzey($('duzey').value);fillSelects();limit=60;render()});
 
 addEventListener('claude:export',e=>e.detail.setRows('#list',lastRows.map(({r,hist})=>({Unvan:r.unvan,Kurum:r.kurum,Birim:r.birim||'',İl:r.il||'',İlçe:r.ilce||'','Alım türü':YER[r.yer]||'','Puan türü':r.puanTuru||'',Kontenjan:r.kontenjan??'',Nitelik:r.nitelik||'',Kod:r.kod||'',Dönem:r.donem,'Geçmiş tabanlar':hist.map(h=>h.donem+': '+fmt(h.min)).join('; ')}))));
