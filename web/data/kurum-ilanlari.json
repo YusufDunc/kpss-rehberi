@@ -1,44 +1,6 @@
 {
-"guncelleme": "2026-12-18",
+"guncelleme": "2026-12-21",
 "ilanlar": [
-{
-"kurum": "Tarım ve Orman Bakanlığı",
-"baslik": "128 sözleşmeli personel alımı (taşra)",
-"kontenjan": 128,
-"duzey": [
-"Ortaöğretim",
-"Ön lisans",
-"Lisans"
-],
-"puanTurleri": [
-"KPSSP94",
-"KPSSP93",
-"KPSSP3"
-],
-"minPuan": 50,
-"baslangic": "2026-12-14",
-"son": "2026-12-20",
-"kaynak": "https://www.milligazete.com.tr/tarim-ve-orman-bakanligi-128-personel-alimi-basvurusu-kpss-p3-p93-p94-puanlari-ve-kadro-dagilimi",
-"not": "Yerleştirme 2026 KPSS (B) puan üstünlüğüne göre.",
-"iller": []
-},
-{
-"kurum": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
-"baslik": "255 sözleşmeli personel alımı",
-"kontenjan": 255,
-"duzey": [
-"Ortaöğretim",
-"Ön lisans",
-"Lisans"
-],
-"puanTurleri": [],
-"minPuan": 60,
-"baslangic": "2026-12-14",
-"son": "2026-12-25",
-"kaynak": "https://www.gazetevatan.com/galeri/cumhurbaskanligi-255-personel-alacak-lise-mezunlari-da-basvurabilecek-60-kpss-puani-yeterli-2476289",
-"not": "255 kişinin 205'i için KPSS tabanı 60; diğer pozisyonların şartları ilanda.",
-"iller": []
-},
 {
 "kurum": "Selçuk Üniversitesi",
 "baslik": "18 sözleşmeli (4/B) personel alımı",
@@ -66,13 +28,19 @@
 "kurum": "İstanbul Üniversitesi-Cerrahpaşa",
 "baslik": "59 sözleşmeli personel alımı",
 "kontenjan": 59,
-"duzey": [],
-"puanTurleri": [],
-"minPuan": null,
+"duzey": [
+"Ortaöğretim",
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP94",
+"KPSSP3"
+],
+"minPuan": 50,
 "baslangic": "2026-12-05",
 "son": "2026-12-22",
 "kaynak": "https://www.milligazete.com.tr/2026-kpss-50-60-ve-70-puanla-memur-alimi-hangi-kurumlar-personel-alacak-basvurular-ne-zaman-bitiyor",
-"not": "Başvurular 22 Aralık saat 13.00'te kapanıyor. Düzey ve puan şartları ilanda.",
+"not": "Başvurular 22 Aralık saat 13.00'te kapanıyor. Taban puan kadroya göre 50–70.",
 "iller": [
 "İstanbul"
 ]
@@ -81,55 +49,203 @@
 "kurum": "Alanya Alaaddin Keykubat Üniversitesi",
 "baslik": "23 sözleşmeli personel alımı",
 "kontenjan": 23,
-"duzey": [],
-"puanTurleri": [],
+"duzey": [
+"Ortaöğretim",
+"Ön lisans",
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3",
+"KPSSP93",
+"KPSSP94"
+],
 "minPuan": 60,
 "baslangic": "2026-12-08",
 "son": "2026-12-22",
 "kaynak": "https://www.milligazete.com.tr/2026-kpss-50-60-ve-70-puanla-memur-alimi-hangi-kurumlar-personel-alacak-basvurular-ne-zaman-bitiyor",
-"not": "Düzeyler ilanda.",
+"not": "",
 "iller": [
 "Antalya"
 ]
 },
 {
-"kurum": "Karatay Belediyesi",
-"baslik": "9 personel alımı",
-"kontenjan": 9,
-"duzey": [],
-"puanTurleri": [],
+"kurum": "Sivas Bilim ve Teknoloji Üniversitesi",
+"baslik": "2 sözleşmeli teknisyen alımı",
+"kontenjan": 2,
+"duzey": [
+"Ortaöğretim"
+],
+"puanTurleri": [
+"KPSSP94"
+],
 "minPuan": 60,
-"baslangic": "",
-"son": "2026-12-18",
-"kaynak": "https://www.milligazete.com.tr/2026-kpss-50-60-ve-70-puanla-memur-alimi-hangi-kurumlar-personel-alacak-basvurular-ne-zaman-bitiyor",
-"not": "Konya / Karatay.",
+"baslangic": "2026-12-08",
+"son": "2026-12-22",
+"kaynak": "https://kpss.digital/kadro-bulucu/ilan/sivas-bilim-ve-teknoloji-universitesi-2-iki-adet-sozlesmeli-personel-alimi-20261208/",
 "iller": [
-"Konya"
-]
+"Sivas"
+],
+"not": ""
 },
 {
-"kurum": "Karayolları Genel Müdürlüğü",
-"baslik": "4 uzman personel alımı",
-"kontenjan": 4,
+"kurum": "Kültür ve Turizm Bakanlığı",
+"baslik": "20 Kültür ve Turizm uzman yardımcısı alımı",
+"kontenjan": 20,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3",
+"KPSSP28",
+"KPSSP29",
+"KPSSP34"
+],
+"minPuan": 80,
+"baslangic": "2026-12-09",
+"son": "2026-12-23",
+"kaynak": "https://kpss.digital/kadro-bulucu/ilan/kultur-ve-turizm-bakanligi-20-uzman-yardimcisi-alimi-20261209/",
+"iller": [
+"Ankara"
+],
+"not": "Merkez teşkilatı; yarışma sınavı var."
+},
+{
+"kurum": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
+"baslik": "255 sözleşmeli personel alımı",
+"kontenjan": 255,
+"duzey": [
+"Ortaöğretim",
+"Ön lisans",
+"Lisans"
+],
+"puanTurleri": [],
+"minPuan": 60,
+"baslangic": "2026-12-14",
+"son": "2026-12-25",
+"kaynak": "https://www.gazetevatan.com/galeri/cumhurbaskanligi-255-personel-alacak-lise-mezunlari-da-basvurabilecek-60-kpss-puani-yeterli-2476289",
+"not": "255 kişinin 205'i için KPSS tabanı 60; diğer pozisyonların şartları ilanda.",
+"iller": []
+},
+{
+"kurum": "Türkiye Su Enstitüsü",
+"baslik": "1 sözleşmeli bilgisayar mühendisi alımı",
+"kontenjan": 1,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": 70,
+"baslangic": "2026-11-26",
+"son": "2026-12-25",
+"kaynak": "https://kpss.digital/kadro-bulucu/ilan/turkiye-su-enstitusu-1-alimi-20261126/",
+"iller": [
+"İstanbul"
+],
+"not": "Yabancı dil puanı 60+ şartı."
+},
+{
+"kurum": "Orman Genel Müdürlüğü",
+"baslik": "76 sözleşmeli koruma ve güvenlik görevlisi alımı",
+"kontenjan": 76,
+"duzey": [
+"Ortaöğretim"
+],
+"puanTurleri": [
+"KPSSP94"
+],
+"minPuan": 70,
+"baslangic": "2026-12-14",
+"son": "2026-12-28",
+"kaynak": "https://www.milligazete.com.tr/ogm-76-personel-alimi-ne-zaman-bitiyor-kpss-p94-kac-olmali-kimler-basvurabilir-guvenlik-karti-sart-mi",
+"iller": [
+"Ankara"
+],
+"not": "Erkek 70, kadın 6 kadro; silahlı görev. Görev yeri Ankara."
+},
+{
+"kurum": "Diyanet İşleri Başkanlığı",
+"baslik": "20 personel alımı (uzman yardımcısı ve muhasebeci)",
+"kontenjan": 20,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": 60,
+"baslangic": "2026-12-18",
+"son": "2026-12-28",
+"kaynak": "https://www.milligazete.com.tr/diyanet-20-memur-alimi-60-kpss-puani-yeterli-mi-hangi-bolumlerden-mezun-olmak-gerekiyor",
+"iller": [
+"Ankara"
+],
+"not": "10 Diyanet İşleri ve 7 Din İşleri Yüksek Kurulu uzman yardımcısı (KPSSP3 en az 70, dini yükseköğrenim), 3 muhasebeci (en az 60). Başvuru 28 Aralık 16.30'a kadar."
+},
+{
+"kurum": "Adalet Bakanlığı",
+"baslik": "40 sözleşmeli mühendis ve bilişim personeli alımı",
+"kontenjan": 40,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": 60,
+"baslangic": "2026-12-15",
+"son": "2026-12-29",
+"kaynak": "https://www.hukukihaber.net/adalet-bakanligi-sozlesmeli-muhendis-ve-bilisim-personeli-alim-ilani",
+"iller": [
+"Ankara"
+],
+"not": "18 mühendis (KPSSP3 en az 60) ve 22 bilişim personeli (KPSSP3, yabancı dil belgesi istenir). Sözlü sınav var."
+},
+{
+"kurum": "Gazi Üniversitesi",
+"baslik": "20 sözleşmeli personel alımı",
+"kontenjan": 20,
+"duzey": [
+"Ortaöğretim",
+"Ön lisans",
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP94",
+"KPSSP93",
+"KPSSP3"
+],
+"minPuan": 60,
+"baslangic": "2026-12-14",
+"son": "2026-12-29",
+"kaynak": "https://kpss.digital/kadro-bulucu/ilan/gazi-universitesi-20-sozlesmeli-personel-alimi-20261214/",
+"iller": [
+"Ankara"
+],
+"not": "Başvurular 29 Aralık saat 13.00'te kapanıyor (Kariyer Kapısı). Lise 9, ön lisans 8, lisans 3."
+},
+{
+"kurum": "Tarım ve Orman Bakanlığı",
+"baslik": "24 Tarım ve Orman uzman yardımcısı alımı",
+"kontenjan": 24,
 "duzey": [
 "Lisans"
 ],
 "puanTurleri": [
 "KPSSP1",
-"KPSSP2",
 "KPSSP3",
-"KPSSP4"
+"KPSSP12",
+"KPSSP14"
 ],
-"minPuan": 80,
-"baslangic": "2026-12-04",
-"son": "2026-12-18",
-"kaynak": "https://kpss.digital/kadro-bulucu/",
-"not": "Yabancı dil puanı 70+ şartı var; Mardin, Batman, Siirt ve bir il daha (ilanda).",
+"minPuan": 70,
+"baslangic": "2026-12-14",
+"son": "2026-12-31",
+"kaynak": "https://kpss.digital/kadro-bulucu/ilan/tarim-ve-orman-bakanligi-24-tarim-ve-orman-uzman-yardimcisi-alimi-20261214/",
 "iller": [
-"Mardin",
-"Batman",
-"Siirt"
-]
+"Ankara"
+],
+"not": "Yabancı dil puanı 60+ şartı; merkez teşkilatı."
 }
 ]
 }
