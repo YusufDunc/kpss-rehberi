@@ -1,114 +1,6 @@
 {
-"guncelleme": "2026-12-21",
+"guncelleme": "2026-12-24",
 "ilanlar": [
-{
-"kurum": "Selçuk Üniversitesi",
-"baslik": "18 sözleşmeli (4/B) personel alımı",
-"kontenjan": 18,
-"duzey": [
-"Ortaöğretim",
-"Ön lisans",
-"Lisans"
-],
-"puanTurleri": [
-"KPSSP3",
-"KPSSP93",
-"KPSSP94"
-],
-"minPuan": 60,
-"baslangic": "2026-12-04",
-"son": "2026-12-21",
-"kaynak": "https://www.milligazete.com.tr/2026-kpss-50-60-ve-70-puanla-memur-alimi-hangi-kurumlar-personel-alacak-basvurular-ne-zaman-bitiyor",
-"not": "",
-"iller": [
-"Konya"
-]
-},
-{
-"kurum": "İstanbul Üniversitesi-Cerrahpaşa",
-"baslik": "59 sözleşmeli personel alımı",
-"kontenjan": 59,
-"duzey": [
-"Ortaöğretim",
-"Lisans"
-],
-"puanTurleri": [
-"KPSSP94",
-"KPSSP3"
-],
-"minPuan": 50,
-"baslangic": "2026-12-05",
-"son": "2026-12-22",
-"kaynak": "https://www.milligazete.com.tr/2026-kpss-50-60-ve-70-puanla-memur-alimi-hangi-kurumlar-personel-alacak-basvurular-ne-zaman-bitiyor",
-"not": "Başvurular 22 Aralık saat 13.00'te kapanıyor. Taban puan kadroya göre 50–70.",
-"iller": [
-"İstanbul"
-]
-},
-{
-"kurum": "Alanya Alaaddin Keykubat Üniversitesi",
-"baslik": "23 sözleşmeli personel alımı",
-"kontenjan": 23,
-"duzey": [
-"Ortaöğretim",
-"Ön lisans",
-"Lisans"
-],
-"puanTurleri": [
-"KPSSP3",
-"KPSSP93",
-"KPSSP94"
-],
-"minPuan": 60,
-"baslangic": "2026-12-08",
-"son": "2026-12-22",
-"kaynak": "https://www.milligazete.com.tr/2026-kpss-50-60-ve-70-puanla-memur-alimi-hangi-kurumlar-personel-alacak-basvurular-ne-zaman-bitiyor",
-"not": "",
-"iller": [
-"Antalya"
-]
-},
-{
-"kurum": "Sivas Bilim ve Teknoloji Üniversitesi",
-"baslik": "2 sözleşmeli teknisyen alımı",
-"kontenjan": 2,
-"duzey": [
-"Ortaöğretim"
-],
-"puanTurleri": [
-"KPSSP94"
-],
-"minPuan": 60,
-"baslangic": "2026-12-08",
-"son": "2026-12-22",
-"kaynak": "https://kpss.digital/kadro-bulucu/ilan/sivas-bilim-ve-teknoloji-universitesi-2-iki-adet-sozlesmeli-personel-alimi-20261208/",
-"iller": [
-"Sivas"
-],
-"not": ""
-},
-{
-"kurum": "Kültür ve Turizm Bakanlığı",
-"baslik": "20 Kültür ve Turizm uzman yardımcısı alımı",
-"kontenjan": 20,
-"duzey": [
-"Lisans"
-],
-"puanTurleri": [
-"KPSSP3",
-"KPSSP28",
-"KPSSP29",
-"KPSSP34"
-],
-"minPuan": 80,
-"baslangic": "2026-12-09",
-"son": "2026-12-23",
-"kaynak": "https://kpss.digital/kadro-bulucu/ilan/kultur-ve-turizm-bakanligi-20-uzman-yardimcisi-alimi-20261209/",
-"iller": [
-"Ankara"
-],
-"not": "Merkez teşkilatı; yarışma sınavı var."
-},
 {
 "kurum": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
 "baslik": "255 sözleşmeli personel alımı",
@@ -125,6 +17,25 @@
 "kaynak": "https://www.gazetevatan.com/galeri/cumhurbaskanligi-255-personel-alacak-lise-mezunlari-da-basvurabilecek-60-kpss-puani-yeterli-2476289",
 "not": "255 kişinin 205'i için KPSS tabanı 60; diğer pozisyonların şartları ilanda.",
 "iller": []
+},
+{
+"kurum": "Marmara Üniversitesi",
+"baslik": "3 sözleşmeli şoför alımı",
+"kontenjan": 3,
+"duzey": [
+"Ortaöğretim"
+],
+"puanTurleri": [
+"KPSSP94"
+],
+"minPuan": null,
+"baslangic": "2026-12-11",
+"son": "2026-12-25",
+"kaynak": "https://www.memurlar.net/ilan/87209/marmara-universitesi-3-sozlesmeli-personel-alacak.html",
+"iller": [
+"İstanbul"
+],
+"not": "Başvuru 25 Aralık 13:00'te biter; sözlü sınav 30 Aralık."
 },
 {
 "kurum": "Türkiye Su Enstitüsü",
@@ -146,9 +57,68 @@
 "not": "Yabancı dil puanı 60+ şartı."
 },
 {
-"kurum": "Orman Genel Müdürlüğü",
-"baslik": "76 sözleşmeli koruma ve güvenlik görevlisi alımı",
-"kontenjan": 76,
+"kurum": "Çanakkale Onsekiz Mart Üniversitesi",
+"baslik": "2 sözleşmeli psikolog alımı",
+"kontenjan": 2,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": 60,
+"baslangic": "2026-12-11",
+"son": "2026-12-25",
+"kaynak": "https://www.memurlar.net/ilan/87207/canakkale-onsekiz-mart-universitesi-2-sozlesmeli-personel-alacak.html",
+"iller": [
+"Çanakkale"
+],
+"not": "Başvuru 25 Aralık 13:00'te biter."
+},
+{
+"kurum": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü",
+"baslik": "8 sözleşmeli bilişim personeli alımı",
+"kontenjan": 8,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": null,
+"baslangic": "2026-12-17",
+"son": "2026-12-27",
+"kaynak": "https://www.memurlar.net/ilan/87273/doga-koruma-ve-milli-parklar-genel-mudurlugu-8-sozlesmeli-personel-alacak.html",
+"iller": [
+"Ankara"
+],
+"not": "Sıralama %70 KPSS P3 + %30 YDS; sözlü/uygulamalı sınav."
+},
+{
+"kurum": "Atatürk Üniversitesi",
+"baslik": "5 sözleşmeli personel alımı",
+"kontenjan": 5,
+"duzey": [
+"Ortaöğretim",
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3",
+"KPSSP94"
+],
+"minPuan": 60,
+"baslangic": "2026-12-14",
+"son": "2026-12-28",
+"kaynak": "https://www.memurlar.net/ilan/87226/ataturk-universitesi-5-sozlesmeli-personel-alacak.html",
+"iller": [
+"Erzurum"
+],
+"not": "Psikolog ve destek personeli; sınavsız, KPSS sırasıyla."
+},
+{
+"kurum": "Bursa Teknik Üniversitesi",
+"baslik": "2 sözleşmeli destek personeli alımı",
+"kontenjan": 2,
 "duzey": [
 "Ortaöğretim"
 ],
@@ -156,13 +126,13 @@
 "KPSSP94"
 ],
 "minPuan": 70,
-"baslangic": "2026-12-14",
+"baslangic": "2026-12-10",
 "son": "2026-12-28",
-"kaynak": "https://www.milligazete.com.tr/ogm-76-personel-alimi-ne-zaman-bitiyor-kpss-p94-kac-olmali-kimler-basvurabilir-guvenlik-karti-sart-mi",
+"kaynak": "https://www.memurlar.net/ilan/87201/bursa-teknik-universitesi-2-sozlesmeli-personel-alacak.html",
 "iller": [
-"Ankara"
+"Bursa"
 ],
-"not": "Erkek 70, kadın 6 kadro; silahlı görev. Görev yeri Ankara."
+"not": "Sınavsız, KPSS sırasıyla."
 },
 {
 "kurum": "Diyanet İşleri Başkanlığı",
@@ -182,6 +152,61 @@
 "Ankara"
 ],
 "not": "10 Diyanet İşleri ve 7 Din İşleri Yüksek Kurulu uzman yardımcısı (KPSSP3 en az 70, dini yükseköğrenim), 3 muhasebeci (en az 60). Başvuru 28 Aralık 16.30'a kadar."
+},
+{
+"kurum": "Emniyet Genel Müdürlüğü Polis Akademisi",
+"baslik": "75 komiser yardımcısı adayı alımı (PAEM 8. dönem)",
+"kontenjan": 75,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": 65,
+"baslangic": "2026-12-23",
+"son": "2026-12-28",
+"kaynak": "https://www.karar.com/guncel-haberler/paem-8-donem-ilani-geldi-4-yillik-fakulte-mezunlari-65-kpss-p3-ile-egm-2091558",
+"iller": [],
+"not": "67 erkek, 8 kadın; 2025 veya 2026 KPSS; ön başvuru Polis Akademisi sitesinden."
+},
+{
+"kurum": "Orman Genel Müdürlüğü",
+"baslik": "76 sözleşmeli koruma ve güvenlik görevlisi alımı",
+"kontenjan": 76,
+"duzey": [
+"Ortaöğretim"
+],
+"puanTurleri": [
+"KPSSP94"
+],
+"minPuan": 70,
+"baslangic": "2026-12-14",
+"son": "2026-12-28",
+"kaynak": "https://www.milligazete.com.tr/ogm-76-personel-alimi-ne-zaman-bitiyor-kpss-p94-kac-olmali-kimler-basvurabilir-guvenlik-karti-sart-mi",
+"iller": [
+"Ankara"
+],
+"not": "Erkek 70, kadın 6 kadro; silahlı görev. Görev yeri Ankara."
+},
+{
+"kurum": "İstanbul Su ve Kanalizasyon İdaresi (İSKİ)",
+"baslik": "5 müfettiş yardımcısı alımı",
+"kontenjan": 5,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP48"
+],
+"minPuan": 70,
+"baslangic": "2026-12-21",
+"son": "2026-12-28",
+"kaynak": "https://www.isinolsa.com/iski-70-kpss-puaniyla-5-mufettis-yardimcisi-alacak/",
+"iller": [
+"İstanbul"
+],
+"not": "2025 veya 2026 KPSS; yazılı sınav."
 },
 {
 "kurum": "Adalet Bakanlığı",
@@ -226,6 +251,107 @@
 "not": "Başvurular 29 Aralık saat 13.00'te kapanıyor (Kariyer Kapısı). Lise 9, ön lisans 8, lisans 3."
 },
 {
+"kurum": "Mardin Artuklu Üniversitesi",
+"baslik": "2 sözleşmeli personel alımı (tespihçi, telkari ustası)",
+"kontenjan": 2,
+"duzey": [
+"Ortaöğretim"
+],
+"puanTurleri": [
+"KPSSP94"
+],
+"minPuan": null,
+"baslangic": "2026-12-15",
+"son": "2026-12-29",
+"kaynak": "https://www.memurlar.net/ilan/87239/mardin-artuklu-universitesi-2-sozlesmeli-personel-alacak.html",
+"iller": [
+"Mardin"
+],
+"not": "KPSS P94 yalnızca tespihçi kadrosunda; telkari ustası uygulama sınavıyla."
+},
+{
+"kurum": "Hacettepe Üniversitesi",
+"baslik": "3 sözleşmeli bilişim personeli alımı",
+"kontenjan": 3,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": null,
+"baslangic": "2026-12-15",
+"son": "2026-12-30",
+"kaynak": "https://www.memurlar.net/ilan/87236/hacettepe-universitesi-3-sozlesmeli-personel-alacak.html",
+"iller": [
+"Ankara"
+],
+"not": "%70 KPSS P3 + %30 yabancı dil; 3-5 yıl deneyim şartı."
+},
+{
+"kurum": "Devlet Arşivleri Başkanlığı",
+"baslik": "30 sözleşmeli personel alımı",
+"kontenjan": 30,
+"duzey": [
+"Ortaöğretim",
+"Ön lisans",
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3",
+"KPSSP93",
+"KPSSP94"
+],
+"minPuan": 60,
+"baslangic": "2026-12-21",
+"son": "2026-12-31",
+"kaynak": "https://www.memurlar.net/ilan/87301/devlet-arsivleri-baskanligi-30-sozlesmeli-personel-alacak.html",
+"iller": [
+"İstanbul",
+"Ankara"
+],
+"not": "28 kadro İstanbul, 2 aşçı Ankara; lisans kadrolarında taban 70; sözlü sınav var."
+},
+{
+"kurum": "Nükleer Düzenleme Kurumu",
+"baslik": "7 veri hazırlama ve kontrol işletmeni alımı",
+"kontenjan": 7,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": 80,
+"baslangic": "2026-12-21",
+"son": "2026-12-31",
+"kaynak": "https://www.memurlar.net/ilan/87203/nukleer-duzenleme-kurumu-7-vkhi-alacak.html",
+"iller": [
+"Ankara"
+],
+"not": "Bölüme göre taban puan ilanda; sözlü sınav."
+},
+{
+"kurum": "Sağlık Bakanlığı",
+"baslik": "35 müfettiş yardımcısı alımı",
+"kontenjan": 35,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP48",
+"KPSSP4"
+],
+"minPuan": 80,
+"baslangic": "2026-12-21",
+"son": "2026-12-31",
+"kaynak": "https://www.isinolsa.com/saglik-bakanligi-35-mufettis-yardimcisi-alacak-kpss-puani-belli-oldu/",
+"iller": [
+"Ankara"
+],
+"not": "20 kadro İİBF vb. (P48), 15 kadro hukuk (P4); sözlü sınav."
+},
+{
 "kurum": "Tarım ve Orman Bakanlığı",
 "baslik": "24 Tarım ve Orman uzman yardımcısı alımı",
 "kontenjan": 24,
@@ -246,6 +372,159 @@
 "Ankara"
 ],
 "not": "Yabancı dil puanı 60+ şartı; merkez teşkilatı."
+},
+{
+"kurum": "Devlet Tiyatroları Genel Müdürlüğü",
+"baslik": "3 sözleşmeli personel alımı (koruma, temizlik)",
+"kontenjan": 3,
+"duzey": [
+"Ortaöğretim",
+"Ön lisans"
+],
+"puanTurleri": [
+"KPSSP93",
+"KPSSP94"
+],
+"minPuan": 60,
+"baslangic": "2026-12-21",
+"son": "2027-01-04",
+"kaynak": "https://www.milligazete.com.tr/2026-2027-kamu-personel-alimi-ilanlari-hangi-kurumlar-30-15-ve-4-personel-alacak-kpss-sartlari-ve-basvuru-tarihleri",
+"iller": [],
+"not": "Merkez ve taşra; görev yerleri ilanda."
+},
+{
+"kurum": "Sağlık Bakanlığı",
+"baslik": "9 sözleşmeli bilişim personeli alımı",
+"kontenjan": 9,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": null,
+"baslangic": "2026-12-17",
+"son": "2027-01-04",
+"kaynak": "https://www.memurlar.net/ilan/87272/saglik-bakanligi-9-sozlesmeli-bilisim-personeli-alacak.html",
+"iller": [
+"Ankara"
+],
+"not": "Sağlık Bilgi Sistemleri GM; %70 KPSS P3 + %30 İngilizce; başvuru 4 Ocak 15:00'te biter."
+},
+{
+"kurum": "Trabzon Üniversitesi",
+"baslik": "4 sözleşmeli koruma ve güvenlik görevlisi alımı",
+"kontenjan": 4,
+"duzey": [
+"Ön lisans"
+],
+"puanTurleri": [
+"KPSSP93"
+],
+"minPuan": 70,
+"baslangic": "2026-12-21",
+"son": "2027-01-04",
+"kaynak": "https://www.isinolsa.com/trabzon-universitesi-70-kpss-ile-mulakatsiz-guvenlik-gorevlisi-alacak/",
+"iller": [
+"Trabzon"
+],
+"not": "Erkek adaylar; sınavsız, KPSS sırasıyla."
+},
+{
+"kurum": "Gündoğmuş Belediyesi",
+"baslik": "4 memur alımı (mühendis, mimar, muhasebeci, memur)",
+"kontenjan": 4,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [],
+"minPuan": 60,
+"baslangic": "2026-12-21",
+"son": "2027-01-05",
+"kaynak": "https://www.isinolsa.com/pdf-ilan/gundogmus-belediyesi-4-memur-alimi-muhendis-mimar-muhasebeci-memur/",
+"iller": [
+"Antalya"
+],
+"not": "B sınıfı ehliyet şartı; başvuru e-posta, şahsen veya iadeli taahhütlü."
+},
+{
+"kurum": "Balıkesir Üniversitesi",
+"baslik": "2 sözleşmeli koruma ve güvenlik görevlisi alımı",
+"kontenjan": 2,
+"duzey": [
+"Ön lisans"
+],
+"puanTurleri": [
+"KPSSP93"
+],
+"minPuan": 60,
+"baslangic": "2026-12-23",
+"son": "2027-01-06",
+"kaynak": "https://www.memurlar.net/ilan/87321/balikesir-universitesi-2-sozlesmeli-personel-alacak.html",
+"iller": [
+"Balıkesir"
+],
+"not": "Üniversite hastanesi; erkek, özel güvenlik kimlik kartı şartı."
+},
+{
+"kurum": "Ankara Hacı Bayram Veli Üniversitesi",
+"baslik": "13 sözleşmeli (4/B) personel alımı",
+"kontenjan": 13,
+"duzey": [
+"Ortaöğretim",
+"Ön lisans",
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3",
+"KPSSP93",
+"KPSSP94"
+],
+"minPuan": 60,
+"baslangic": "2026-12-24",
+"son": "2027-01-07",
+"kaynak": "https://www.memurlar.net/ilan/87359/ankara-haci-bayram-veli-universitesi-13-sozlesmeli-personel-alacak.html",
+"iller": [
+"Ankara"
+],
+"not": "Başvuru 7 Ocak 13:00'te biter; Kariyer Kapısı."
+},
+{
+"kurum": "Samsun Üniversitesi",
+"baslik": "1 sözleşmeli (4/B) personel alımı",
+"kontenjan": 1,
+"duzey": [
+"Ön lisans",
+"Lisans"
+],
+"puanTurleri": [],
+"minPuan": 60,
+"baslangic": "2026-12-24",
+"son": "2027-01-07",
+"kaynak": "https://www.memurlar.net/ilan/87357/samsun-universitesi-1-sozlesmeli-personel-alacak.html",
+"iller": [
+"Samsun"
+],
+"not": "Pozisyon ve puan türü ilan tablosunda; 30 yaş sınırı."
+},
+{
+"kurum": "TCDD İşletmesi Genel Müdürlüğü",
+"baslik": "3 müfettiş yardımcısı alımı",
+"kontenjan": 3,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP48"
+],
+"minPuan": 70,
+"baslangic": "2026-12-08",
+"son": "2027-01-08",
+"kaynak": "https://www.isinolsa.com/tcdd-70-kpss-ile-3-mufettis-yardimcisi-alacak/",
+"iller": [
+"Ankara"
+],
+"not": "Yazılı sınav 24 Ocak 2027, Ankara."
 }
 ]
 }
