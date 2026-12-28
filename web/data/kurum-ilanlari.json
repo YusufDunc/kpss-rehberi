@@ -1,99 +1,6 @@
 {
-"guncelleme": "2026-12-24",
+"guncelleme": "2026-12-28",
 "ilanlar": [
-{
-"kurum": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
-"baslik": "255 sözleşmeli personel alımı",
-"kontenjan": 255,
-"duzey": [
-"Ortaöğretim",
-"Ön lisans",
-"Lisans"
-],
-"puanTurleri": [],
-"minPuan": 60,
-"baslangic": "2026-12-14",
-"son": "2026-12-25",
-"kaynak": "https://www.gazetevatan.com/galeri/cumhurbaskanligi-255-personel-alacak-lise-mezunlari-da-basvurabilecek-60-kpss-puani-yeterli-2476289",
-"not": "255 kişinin 205'i için KPSS tabanı 60; diğer pozisyonların şartları ilanda.",
-"iller": []
-},
-{
-"kurum": "Marmara Üniversitesi",
-"baslik": "3 sözleşmeli şoför alımı",
-"kontenjan": 3,
-"duzey": [
-"Ortaöğretim"
-],
-"puanTurleri": [
-"KPSSP94"
-],
-"minPuan": null,
-"baslangic": "2026-12-11",
-"son": "2026-12-25",
-"kaynak": "https://www.memurlar.net/ilan/87209/marmara-universitesi-3-sozlesmeli-personel-alacak.html",
-"iller": [
-"İstanbul"
-],
-"not": "Başvuru 25 Aralık 13:00'te biter; sözlü sınav 30 Aralık."
-},
-{
-"kurum": "Türkiye Su Enstitüsü",
-"baslik": "1 sözleşmeli bilgisayar mühendisi alımı",
-"kontenjan": 1,
-"duzey": [
-"Lisans"
-],
-"puanTurleri": [
-"KPSSP3"
-],
-"minPuan": 70,
-"baslangic": "2026-11-26",
-"son": "2026-12-25",
-"kaynak": "https://kpss.digital/kadro-bulucu/ilan/turkiye-su-enstitusu-1-alimi-20261126/",
-"iller": [
-"İstanbul"
-],
-"not": "Yabancı dil puanı 60+ şartı."
-},
-{
-"kurum": "Çanakkale Onsekiz Mart Üniversitesi",
-"baslik": "2 sözleşmeli psikolog alımı",
-"kontenjan": 2,
-"duzey": [
-"Lisans"
-],
-"puanTurleri": [
-"KPSSP3"
-],
-"minPuan": 60,
-"baslangic": "2026-12-11",
-"son": "2026-12-25",
-"kaynak": "https://www.memurlar.net/ilan/87207/canakkale-onsekiz-mart-universitesi-2-sozlesmeli-personel-alacak.html",
-"iller": [
-"Çanakkale"
-],
-"not": "Başvuru 25 Aralık 13:00'te biter."
-},
-{
-"kurum": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü",
-"baslik": "8 sözleşmeli bilişim personeli alımı",
-"kontenjan": 8,
-"duzey": [
-"Lisans"
-],
-"puanTurleri": [
-"KPSSP3"
-],
-"minPuan": null,
-"baslangic": "2026-12-17",
-"son": "2026-12-27",
-"kaynak": "https://www.memurlar.net/ilan/87273/doga-koruma-ve-milli-parklar-genel-mudurlugu-8-sozlesmeli-personel-alacak.html",
-"iller": [
-"Ankara"
-],
-"not": "Sıralama %70 KPSS P3 + %30 YDS; sözlü/uygulamalı sınav."
-},
 {
 "kurum": "Atatürk Üniversitesi",
 "baslik": "5 sözleşmeli personel alımı",
@@ -467,6 +374,65 @@
 "not": "Üniversite hastanesi; erkek, özel güvenlik kimlik kartı şartı."
 },
 {
+"kurum": "Devlet Hava Meydanları İşletmesi (DHMİ)",
+"baslik": "52 ARFF memuru alımı",
+"kontenjan": 52,
+"duzey": [
+"Ön lisans"
+],
+"puanTurleri": [
+"KPSSP93"
+],
+"minPuan": 70,
+"baslangic": "2026-12-30",
+"son": "2027-01-06",
+"kaynak": "https://www.memurlar.net/ilan/87370/dhmi-52-arff-memuru-alacak.html",
+"iller": [
+"Adıyaman",
+"Ağrı",
+"Bingöl",
+"Elazığ",
+"Erzurum",
+"Çanakkale",
+"Gümüşhane",
+"Bayburt",
+"Hakkari",
+"Iğdır",
+"Kars",
+"Kastamonu",
+"Mardin",
+"Muş",
+"Rize",
+"Artvin",
+"Siirt",
+"Sinop",
+"Sivas",
+"Şırnak",
+"Tokat",
+"Trabzon",
+"Van",
+"Yozgat"
+],
+"not": "İtfaiyecilik ön lisans; 30 yaş sınırı, C/CE ehliyet; yazılı ve uygulamalı sınav. Başvuru 30 Aralık'ta açılır, 6 Ocak 17:00'de biter."
+},
+{
+"kurum": "Devlet Hava Meydanları İşletmesi (DHMİ)",
+"baslik": "30 hava trafik kontrolörü (asistan/stajyer) alımı",
+"kontenjan": 30,
+"duzey": [
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3"
+],
+"minPuan": 70,
+"baslangic": "2026-12-30",
+"son": "2027-01-06",
+"kaynak": "https://www.isinolsa.com/dhmi-70-kpss-puani-ile-82-memur-alimi-yapacak/",
+"iller": [],
+"not": "11 asistan, 19 stajyer; YDS İngilizce en az 70 ve 3. sınıf sağlık sertifikası. Görev yerleri birçok havalimanı (İstanbul ağırlıklı), ilanda."
+},
+{
 "kurum": "Ankara Hacı Bayram Veli Üniversitesi",
 "baslik": "13 sözleşmeli (4/B) personel alımı",
 "kontenjan": 13,
@@ -508,6 +474,28 @@
 "not": "Pozisyon ve puan türü ilan tablosunda; 30 yaş sınırı."
 },
 {
+"kurum": "Kültür ve Turizm Bakanlığı (DÖSİMM)",
+"baslik": "7 sözleşmeli personel alımı",
+"kontenjan": 7,
+"duzey": [
+"Ortaöğretim",
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3",
+"KPSSP94"
+],
+"minPuan": 60,
+"baslangic": "2026-12-25",
+"son": "2027-01-08",
+"kaynak": "https://www.memurlar.net/ilan/87372/kultur-ve-turizm-bakanligi-dosi-mm-7-sozlesmeli-personel-alacak.html",
+"iller": [
+"İstanbul",
+"Ankara"
+],
+"not": "2 büro personeli ve 1 kimya mühendisi (P3 en az 70), 3 temizlik ve 1 şoför (P94 en az 60); mühendis için sözlü sınav. Başvuru 8 Ocak 18:00'de biter."
+},
+{
 "kurum": "TCDD İşletmesi Genel Müdürlüğü",
 "baslik": "3 müfettiş yardımcısı alımı",
 "kontenjan": 3,
@@ -525,6 +513,29 @@
 "Ankara"
 ],
 "not": "Yazılı sınav 24 Ocak 2027, Ankara."
+},
+{
+"kurum": "Şırnak Üniversitesi",
+"baslik": "16 sözleşmeli (4/B) personel alımı",
+"kontenjan": 16,
+"duzey": [
+"Ortaöğretim",
+"Ön lisans",
+"Lisans"
+],
+"puanTurleri": [
+"KPSSP3",
+"KPSSP93",
+"KPSSP94"
+],
+"minPuan": 60,
+"baslangic": "2026-12-25",
+"son": "2027-01-11",
+"kaynak": "https://www.memurlar.net/ilan/87374/sirnak-universitesi-16-sozlesmeli-personel-alacak.html",
+"iller": [
+"Şırnak"
+],
+"not": "2 mühendis (P3 en az 70), 3 güvenlik (P93 en az 70), 10 destek ve 1 tekniker (P94 en az 60); sınavsız, KPSS sırasıyla. Başvuru 11 Ocak 13:00'te biter (Kariyer Kapısı)."
 }
 ]
 }
