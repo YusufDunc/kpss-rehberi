@@ -63,12 +63,12 @@ for line in open(LIST,encoding='utf8'):
                 hdr={re.sub(r'\s+',' ',h).upper():i for i,h in enumerate(r)}; continue
             if not hdr or not r or not re.fullmatch(r'\d{6,10}',r[0]): continue
             g=lambda k:r[hdr[k]] if k in hdr and hdr[k]<len(r) else ''
-            nits=[r[i] for h,i in hdr.items() if re.fullmatch(r'NIT\d+|NİT\d+',h) and i<len(r) and r[i]]
+            nits=[r[i] for h,i in hdr.items() if re.fullmatch(r'NIT\d+|NİT\d+|\d{1,2}',h) and i<len(r) and r[i]]
             ilce=g('İLÇE'); birim=g('TEŞKİLAT') or g('BİRİM ADI')
             ba=g('BİRİM ADI')
-            row={'kod':r[0],'kurum':tt(g('KURUM ADI')),'istihdam':tt(g('İSTİHDAM ŞEKLİ')),'unvan':tt(g('KADRO-ÜNVANI') or g('KADRO ÜNVANI')),
-              'il':tt(g('İL')),'ilce':tt(ilce) if ilce not in ('-','') else '','birim':tt(birim),
-              'puanTuru':pt,'kontenjan':inum(g('ADET')),'nitelik':' '.join(nits),'donem':donem}
+            row={'kod':r[0],'kurum':tt(g('KURUM ADI')),'istihdam':tt(g('İSTİHDAM ŞEKLİ')),'unvan':tt(g('KADRO-ÜNVANI') or g('KADRO ÜNVANI') or g('POZİSYON ÜNVANI')),
+              'il':tt(g('İL') or g('İL ADI')),'ilce':tt(ilce) if ilce not in ('-','') else '','birim':tt(birim),
+              'puanTuru':pt,'kontenjan':inum(g('ADET') or g('POZİSYON SAYISI')),'nitelik':' '.join(nits),'donem':donem}
             if ba and ba!='-': row['birimAdi']=tt(ba)
             if g('HİZMET SINIFI'): row['sinif']=g('HİZMET SINIFI')
             if g('DERECE'): row['derece']=g('DERECE')

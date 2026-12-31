@@ -19,10 +19,10 @@ gecmis	Kurum	2025/5	ortaogretim	https://dokuman.osym.gov.tr/pdfdokuman/2025/KPSS
 gecmis	EKPSS	2026	lisans	https://dokuman.osym.gov.tr/pdfdokuman/2026/EKPSS/YERLESTIRME/minmax-lisans_ekpd02022026.pdf
 gecmis	EKPSS	2026	onlisans	https://dokuman.osym.gov.tr/pdfdokuman/2026/EKPSS/YERLESTIRME/minmax-onlisans_ekpd02022026.pdf
 gecmis	EKPSS	2026	ortaogretim	https://dokuman.osym.gov.tr/pdfdokuman/2026/EKPSS/YERLESTIRME/minmax-ortaogretim_ekpd02022026.pdf
-ilan	Merkezi	2026/2	ortaogretim	https://dokuman.osym.gov.tr/web/2026/12/tablo-1ortaogretim-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-wc0ydr-16151005.pdf
-ilan	Merkezi	2026/2	onlisans	https://dokuman.osym.gov.tr/web/2026/12/tablo-2on-lisans-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-mbv6da-16151005.pdf
-ilan	Merkezi	2026/2	lisans	https://dokuman.osym.gov.tr/web/2026/12/tablo-3-lisans-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-9h81io-16151244.pdf
-nitelik	-	2026/2	ortaogretim	https://dokuman.osym.gov.tr/web/2026/12/ortaogretim-mezunlari-cin-nitelik-kodlari-0a88qq-16151653.pdf
-nitelik	-	2026/2	onlisans	https://dokuman.osym.gov.tr/web/2026/12/on-lisans-mezunlari-cin-nitelik-kodlari-18mp6i-16152004.pdf
-nitelik	-	2026/2	lisans	https://dokuman.osym.gov.tr/web/2026/12/lisans-mezunlari-cin-nitelik-kodlari-yas7q7-16152004.pdf
-ozel	-	2026/2	genel	https://dokuman.osym.gov.tr/web/2026/12/ozel-kosullar-5mwc6p-16151653.pdf
+gecmis	Merkezi	2026/2	lisans	https://dokuman.osym.gov.tr/web/2026/12/kpss-20262-yerlestirme-sonuclarina-liskin-en-kucuk-ve-en-buyuk-puanlar-lsans-nt8sc0-28144809.pdf
+gecmis	Merkezi	2026/2	onlisans	https://dokuman.osym.gov.tr/web/2026/12/kpss-20262-yerlestirme-sonuclarina-liskin-en-kucuk-ve-en-buyuk-puanlar-on-lsans-umua41-28144603.pdf
+gecmis	Merkezi	2026/2	ortaogretim	https://dokuman.osym.gov.tr/web/2026/12/kpss-20262-yerlestirme-sonuclarina-liskin-en-kucuk-ve-en-buyuk-puanlar-ortaogretm-hq2x5c-28144603.pdf
+ilan	Kurum	2026/3	ortaogretim	https://dokuman.osym.gov.tr/web/2026/12/tablo-1-orj7s2-29124503.pdf
+ilan	Kurum	2026/3	onlisans	https://dokuman.osym.gov.tr/web/2026/12/tablo-2-ah4b3v-29124632.pdf
+ilan	Kurum	2026/3	lisans	https://dokuman.osym.gov.tr/web/2026/12/tablo-3-9q439x-29124654.pdf
+nitelik	-	2026/3	genel	https://dokuman.osym.gov.tr/web/2026/12/nitelikler-aha8fi-29124722.pdf
